@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Procesos Industriales - Grafo de Alternativas</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Librería gratuita para visualización de grafos -->
+  <script src="https://unpkg.com/cytoscape@3.29.2/dist/cytoscape.min.js"></script>
+
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --panel: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --blue: #2563eb;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    header {
+      height: 64px;
+      padding: 10px 18px;
+      background: #0f172a;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 18px;
+      line-height: 1.2;
+    }
+
+    header small {
+      color: #cbd5e1;
+    }
+
+    #app {
+      height: calc(100vh - 64px);
+      display: grid;
+      grid-template-columns: 340px 1fr 340px;
+    }
+
+    aside {
+      background: var(--panel);
+      border-right: 1px solid var(--border);
+      padding: 14px;
+      overflow-y: auto;
+    }
+
+    #detailsPanel {
+      border-right: none;
+      border-left: 1px solid var(--border);
+    }
+
+    #cy {
+      width: 100%;
+      height: 100%;
+      background:
+        radial-gradient(circle at center, rgba(37,99,235,0.06), transparent 35%),
+        #f8fafc;
+    }
+
+    h2 {
+      font-size: 15px;
+      margin: 10px 0 8px;
+    }
+
+    h3 {
+      font-size: 14px;
+      margin: 14px 0 6px;
+    }
+
+    label {
+      font-size: 13px;
+    }
+
+    input[type="text"], select {
+      width: 100%;
+      padding: 9px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin: 6px 0 10px;
+      font-size: 13px;
+    }
+
+    button {
+      border: none;
+      background: var(--blue);
+      color: white;
+      padding: 8px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13px;
+      margin: 3px 2px 3px 0;
+    }
+
+    button.secondary {
+      background: #475569;
+    }
+
+    button.light {
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+
+    button:hover {
+      opacity: 0.9;
+    }
+
+    .filters {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 4px;
+      max-height: 270px;
+      overflow-y: auto;
+      border: 1px solid var(--border);
+      padding: 8px;
+      border-radius: 8px;
+      background: #f8fafc;
+    }
+
+    .filter-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 7px;
+      border-radius: 999px;
+      background: #e0f2fe;
+      color: #0369a1;
+      font-size: 12px;
+      margin-bottom: 6px;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .card {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      border-radius: 10px;
+      padding: 10px;
+      margin: 8px 0;
+    }
+
+    .prop {
+      font-size: 13px;
+      margin: 6px 0;
+      line-height: 1.35;
+    }
+
+    .prop b {
+      color: #334155;
+    }
+
+    ul {
+      padding-left: 18px;
+    }
+
+    li {
+      margin: 5px 0;
+      font-size: 13px;
+    }
+
+    #stats {
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+
+    .legend {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 4px;
+      margin-top: 8px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    @media (max-width: 1100px) {
+      #app {
+        grid-template-columns: 290px 1fr;
+      }
+
+      #detailsPanel {
+        display: none;
+      }
+    }
+
+    @media (max-width: 750px) {
+      body {
+        overflow: auto;
+        height: auto;
+      }
+
+      header {
+        height: auto;
+        display: block;
+      }
+
+      #app {
+        height: auto;
+        display: block;
+      }
+
+      aside {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+
+      #cy {
+        height: 620px;
+      }
+
+      #detailsPanel {
+        display: block;
+        border-left: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+<header>
+  <div>
+    <h1>Procesos Industriales · Grafo de Alternativas</h1>
+    <small>Fase 1: balances, energía, sostenibilidad y decisión real de planta</small>
+  </div>
+  <div id="stats">Cargando grafo...</div>
+</header>
+
+<div id="app">
+  <aside>
+    <h2>Exploración</h2>
+
+    <label>Buscar nodo:</label>
+    <input id="search" type="text" placeholder="Ej.: secado, cianuro, criticidad, energía..." />
+
+    <label>Filtrar por semana:</label>
+    <select id="weekFilter">
+      <option value="">Todo</option>
+      <option value="1">Semana 1</option>
+      <option value="2">Semana 2</option>
+      <option value="Transversal">Transversal</option>
+    </select>
+
+    <h2>Modos de análisis</h2>
+    <button data-mode="all">Todo</button>
+    <button data-mode="calc" class="secondary">Ruta de cálculo</button>
+    <button data-mode="risk" class="secondary">Riesgos / planta</button>
+    <button data-mode="sustain" class="secondary">Sostenibilidad</button>
+    <button data-mode="alt" class="secondary">Alternativas</button>
+
+    <h2>Filtrar por tipo</h2>
+    <div id="typeFilters" class="filters"></div>
+
+    <h2>Acciones</h2>
+    <button id="btnFit" class="light">Centrar</button>
+    <button id="btnNeighborhood" class="light">Vecindario</button>
+    <button id="btnClearHighlight" class="light">Quitar resaltado</button>
+    <button id="btnReset" class="light">Reiniciar filtros</button>
+    <button id="btnDownload" class="light">Descargar vista JSON</button>
+
+    <div class="card">
+      <b>Uso pedagógico sugerido:</b>
+      <p class="muted">
+        1) El alumno ubica el caso.
+        2) Identifica la ecuación.
+        3) Explora fallas, costos y restricciones.
+        4) Propone al menos tres alternativas.
+        5) Recién después calcula.
+      </p>
+    </div>
+
+    <h2>Leyenda</h2>
+    <div id="legend" class="legend"></div>
+  </aside>
+
+  <main id="cy"></main>
+
+  <aside id="detailsPanel">
+    <h2>Detalle del nodo</h2>
+    <div id="details" class="muted">
+      Haga clic en un nodo para ver propiedades, relaciones y preguntas divergentes.
+    </div>
+  </aside>
+</div>
+
+<script>
+  let cy;
+  let graphData;
+  let selectedNode = null;
+  let currentMode = "all";
+
+  const typeColors = {
+    Semana: "#0f172a",
+    Unidad: "#334155",
+    Principio: "#2563eb",
+    Ecuacion: "#1d4ed8",
+    Variable: "#0284c7",
+    Estado: "#0891b2",
+    Sistema: "#0d9488",
+    Configuracion: "#14b8a6",
+    TipoProceso: "#22c55e",
+    OperacionUnitaria: "#16a34a",
+    ProcesoUnitario: "#65a30d",
+    Equipo: "#f97316",
+    CasoReal: "#dc2626",
+    Recurso: "#7c3aed",
+    Sostenibilidad: "#059669",
+    Alternativa: "#9333ea",
+    Heuristica: "#be123c",
+    Criticidad: "#ef4444",
+    ModoFalla: "#b91c1c",
+    Mantenimiento: "#ca8a04",
+    KPI: "#0369a1",
+    Costo: "#a16207",
+    Restriccion: "#475569",
+    Laboratorio: "#db2777"
+  };
+
+  const modeTypes = {
+    calc: new Set([
+      "Principio", "Ecuacion", "Variable", "Estado", "Sistema",
+      "Equipo", "OperacionUnitaria", "ProcesoUnitario"
+    ]),
+    risk: new Set([
+      "CasoReal", "Equipo", "ModoFalla", "Criticidad",
+      "Mantenimiento", "KPI", "Costo", "Restriccion"
+    ]),
+    sustain: new Set([
+      "CasoReal", "Recurso", "Sostenibilidad", "Alternativa",
+      "KPI", "Restriccion"
+    ]),
+    alt: new Set([
+      "Alternativa", "Heuristica", "Configuracion",
+      "OperacionUnitaria", "ProcesoUnitario", "Equipo",
+      "Sostenibilidad"
+    ])
+  };
+
+  const promptsByType = {
+    CasoReal: [
+      "¿Cuál fue la variable que no se controló: masa, energía, agua, costo o riesgo?",
+      "¿Qué alternativa preventiva habría cambiado el resultado?",
+      "¿Qué dato de planta faltó medir antes de calcular?"
+    ],
+    Equipo: [
+      "¿Qué ocurre si este equipo falla durante 8 horas?",
+      "¿Conviene redundancia, mantenimiento predictivo o rediseño?",
+      "¿Qué modo de falla altera más el balance calculado?"
+    ],
+    OperacionUnitaria: [
+      "¿Qué operación alternativa logra el mismo objetivo?",
+      "¿Puede eliminarse, combinarse o reordenarse esta operación?",
+      "¿Qué gana y qué sacrifica la alternativa: energía, costo, calidad o riesgo?"
+    ],
+    ProcesoUnitario: [
+      "¿Puede sustituirse la reacción o el reactivo?",
+      "¿Qué subproductos aparecen y cómo se valorizan?",
+      "¿Qué restricciones ambientales cambian la decisión?"
+    ],
+    Principio: [
+      "¿Qué frontera del sistema cambia la respuesta?",
+      "¿Qué sucede si el proceso no está en estado estable?",
+      "¿Qué variable queda fuera si se define mal el sistema?"
+    ],
+    Alternativa: [
+      "¿Qué problema resuelve esta alternativa?",
+      "¿Qué nueva falla o costo introduce?",
+      "¿En qué contexto sería mala decisión?"
+    ],
+    Heuristica: [
+      "¿Cuándo esta regla deja de ser válida?",
+      "¿Qué caso del curso contradice esta regla?",
+      "¿Cómo la convertiría en una decisión cuantificable?"
+    ]
+  };
+
+  function esc(value) {
+    return String(value ?? "")
+      .replaceAll("&", "&amp;")
+      .replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;")
+      .replaceAll('"', "&quot;")
+      .replaceAll("'", "&#039;");
+  }
+
+  function colorForType(type) {
+    return typeColors[type] || "#94a3b8";
+  }
+
+  fetch("./grafo.json")
+    .then(r => {
+      if (!r.ok) throw new Error("No se pudo cargar grafo.json");
+      return r.json();
+    })
+    .then(init)
+    .catch(err => {
+      document.getElementById("stats").textContent = "Error cargando grafo.json";
+      document.getElementById("details").innerHTML =
+        "<b>Error:</b> revise que index.html y grafo.json estén en la misma carpeta del repositorio.";
+      console.error(err);
+    });
+
+  function init(data) {
+    graphData = data;
+
+    const elements = [
+      ...data.elements.nodes,
+      ...data.elements.edges
+    ];
+
+    cy = cytoscape({
+      container: document.getElementById("cy"),
+      elements,
+      wheelSensitivity: 0.25,
+      style: [
+        {
+          selector: "node",
+          style: {
+            "background-color": ele => colorForType(ele.data("type")),
+            "label": "data(label)",
+            "shape": "round-rectangle",
+            "width": 58,
+            "height": 42,
+            "padding": "8px",
+            "border-width": 2,
+            "border-color": "#ffffff",
+            "color": "#0f172a",
+            "font-size": 9,
+            "font-weight": 600,
+            "text-wrap": "wrap",
+            "text-max-width": 105,
+            "text-valign": "center",
+            "text-halign": "center"
+          }
+        },
+        {
+          selector: 'node[type = "CasoReal"]',
+          style: {
+            "shape": "diamond",
+            "width": 72,
+            "height": 62,
+            "color": "#ffffff"
+          }
+        },
+        {
+          selector: 'node[type = "Heuristica"]',
+          style: {
+            "shape": "hexagon",
+            "width": 66,
+            "height": 54,
+            "color": "#ffffff"
+          }
+        },
+        {
+          selector: "edge",
+          style: {
+            "width": 1.4,
+            "line-color": "#94a3b8",
+            "target-arrow-color": "#94a3b8",
+            "target-arrow-shape": "triangle",
+            "curve-style": "bezier",
+            "label": "data(label)",
+            "font-size": 7,
+            "text-rotation": "autorotate",
+            "color": "#475569",
+            "text-background-color": "#ffffff",
+            "text-background-opacity": 0.75,
+            "text-background-padding": 2
+          }
+        },
+        {
+          selector: ".hidden",
+          style: {
+            "display": "none"
+          }
+        },
+        {
+          selector: ".faded",
+          style: {
+            "opacity": 0.12,
+            "text-opacity": 0
+          }
+        },
+        {
+          selector: ".selectedNode",
+          style: {
+            "border-width": 5,
+            "border-color": "#facc15"
+          }
+        }
+      ],
+      layout: {
+        name: "cose",
+        animate: false,
+        randomize: false,
+        fit: true,
+        padding: 55,
+        nodeRepulsion: 850000,
+        idealEdgeLength: 125,
+        gravity: 0.25,
+        numIter: 1000
+      }
+    });
+
+    buildFilters();
+    buildLegend();
+    bindEvents();
+    applyFilters();
+  }
+
+  function buildFilters() {
+    const types = [...new Set(graphData.elements.nodes.map(n => n.data.type))].sort();
+    const container = document.getElementById("typeFilters");
+
+    container.innerHTML = types.map(type => `
+      <label class="filter-item">
+        <input type="checkbox" value="${esc(type)}" checked />
+        <span class="dot" style="background:${colorForType(type)}"></span>
+        ${esc(type)}
+      </label>
+    `).join("");
+
+    container.querySelectorAll("input").forEach(chk => {
+      chk.addEventListener("change", applyFilters);
+    });
+  }
+
+  function buildLegend() {
+    const types = [...new Set(graphData.elements.nodes.map(n => n.data.type))].sort();
+    document.getElementById("legend").innerHTML = types.map(type => `
+      <div class="legend-item">
+        <span class="dot" style="background:${colorForType(type)}"></span>
+        ${esc(type)}
+      </div>
+    `).join("");
+  }
+
+  function bindEvents() {
+    document.getElementById("search").addEventListener("input", applyFilters);
+    document.getElementById("weekFilter").addEventListener("change", applyFilters);
+
+    document.querySelectorAll("button[data-mode]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        currentMode = btn.dataset.mode;
+        applyFilters();
+      });
+    });
+
+    document.getElementById("btnFit").addEventListener("click", () => {
+      cy.fit(cy.elements().not(".hidden"), 50);
+    });
+
+    document.getElementById("btnNeighborhood").addEventListener("click", showNeighborhood);
+
+    document.getElementById("btnClearHighlight").addEventListener("click", () => {
+      cy.elements().removeClass("faded selectedNode");
+    });
+
+    document.getElementById("btnReset").addEventListener("click", resetFilters);
+    document.getElementById("btnDownload").addEventListener("click", downloadVisibleJSON);
+
+    cy.on("tap", "node", evt => {
+      selectedNode = evt.target;
+      cy.nodes().removeClass("selectedNode");
+      selectedNode.addClass("selectedNode");
+      showDetails(selectedNode);
+    });
+  }
+
+  function activeTypes() {
+    return new Set(
+      [...document.querySelectorAll("#typeFilters input:checked")]
+        .map(x => x.value)
+    );
+  }
+
+  function weekOK(node, week) {
+    if (!week) return true;
+    const s = node.data("semana") || "Transversal";
+    return s === week || s === "Transversal";
+  }
+
+  function modeOK(node) {
+    if (currentMode === "all") return true;
+    return modeTypes[currentMode]?.has(node.data("type"));
+  }
+
+  function textOK(node, q) {
+    if (!q) return true;
+    return JSON.stringify(node.data()).toLowerCase().includes(q);
+  }
+
+  function applyFilters() {
+    if (!cy) return;
+
+    const q = document.getElementById("search").value.trim().toLowerCase();
+    const week = document.getElementById("weekFilter").value;
+    const types = activeTypes();
+
+    function baseOK(n) {
+      return types.has(n.data("type")) && weekOK(n, week) && modeOK(n);
+    }
+
+    let visibleNodes;
+
+    if (q) {
+      const seeds = cy.nodes().filter(n => baseOK(n) && textOK(n, q));
+      visibleNodes = seeds.union(seeds.neighborhood().nodes()).filter(baseOK);
+    } else {
+      visibleNodes = cy.nodes().filter(baseOK);
+    }
+
+    const visibleIds = new Set(visibleNodes.map(n => n.id()));
+
+    cy.batch(() => {
+      cy.elements().addClass("hidden");
+      visibleNodes.removeClass("hidden");
+
+      cy.edges().forEach(e => {
+        if (visibleIds.has(e.source().id()) && visibleIds.has(e.target().id())) {
+          e.removeClass("hidden");
+        }
+      });
+    });
+
+    const nNodes = visibleNodes.length;
+    const nEdges = cy.edges().not(".hidden").length;
+    document.getElementById("stats").textContent =
+      `${nNodes} nodos visibles · ${nEdges} relaciones`;
+  }
+
+  function showDetails(node) {
+    const d = node.data();
+    const props = Object.entries(d)
+      .filter(([k]) => !["id", "label", "type"].includes(k))
+      .map(([k, v]) => `
+        <div class="prop">
+          <b>${esc(k)}:</b> ${esc(Array.isArray(v) ? v.join(", ") : v)}
+        </div>
+      `).join("");
+
+    const connections = node.connectedEdges().map(e => {
+      const source = e.source();
+      const target = e.target();
+      const isSource = source.id() === node.id();
+      const other = isSource ? target : source;
+      const arrow = isSource ? "→" : "←";
+      return `<li><b>${esc(e.data("label"))}</b> ${arrow} ${esc(other.data("label"))}</li>`;
+    }).join("");
+
+    const prompts = promptsByType[d.type] || [
+      "¿Qué alternativa no se ha considerado?",
+      "¿Qué restricción real podría invalidar esta solución?",
+      "¿Qué dato experimental falta?"
+    ];
+
+    document.getElementById("details").innerHTML = `
+      <span class="badge">${esc(d.type)}</span>
+      <h3>${esc(d.label)}</h3>
+      ${props}
+
+      <div class="card">
+        <b>Preguntas divergentes:</b>
+        <ul>${prompts.map(p => `<li>${esc(p)}</li>`).join("")}</ul>
+      </div>
+
+      <h3>Relaciones</h3>
+      <ul>${connections || "<li>Sin relaciones visibles.</li>"}</ul>
+    `;
+  }
+
+  function showNeighborhood() {
+    if (!selectedNode) {
+      alert("Primero haga clic en un nodo.");
+      return;
+    }
+
+    const neighborhood = selectedNode.closedNeighborhood();
+    cy.elements().addClass("faded");
+    neighborhood.removeClass("faded");
+    selectedNode.addClass("selectedNode");
+    cy.fit(neighborhood, 70);
+  }
+
+  function resetFilters() {
+    document.getElementById("search").value = "";
+    document.getElementById("weekFilter").value = "";
+    document.querySelectorAll("#typeFilters input").forEach(x => x.checked = true);
+    currentMode = "all";
+    cy.elements().removeClass("hidden faded selectedNode");
+    selectedNode = null;
+    applyFilters();
+    cy.fit(cy.elements(), 50);
+  }
+
+  function downloadVisibleJSON() {
+    const visibleNodes = cy.nodes().not(".hidden").map(n => ({ data: n.data() }));
+    const visibleEdges = cy.edges().not(".hidden").map(e => ({ data: e.data() }));
+
+    const output = {
+      meta: {
+        ...graphData.meta,
+       导出: "Vista filtrada desde el navegador"
+      },
+      elements: {
+        nodes: visibleNodes,
+        edges: visibleEdges
+      }
+    };
+
+    const blob = new Blob([JSON.stringify(output, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "grafo_vista_filtrada.json";
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+</script>
+</body>
+</html>
