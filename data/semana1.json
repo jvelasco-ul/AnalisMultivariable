@@ -1,0 +1,18 @@
+{
+  "tema": "1. Introducción y Balances",
+  "elementos": {
+    "nodos": [
+      {"data":{"id":"s1_tema","label":"Semana 1: Introducción","type":"Tema","tema":"1. Introducción y Balances"}},
+      {"data":{"id":"p_materia","label":"Conservación de la materia","type":"Principio","tema":"1. Introducción y Balances","descripcion":"La materia no se crea ni se destruye."}},
+      {"data":{"id":"eq_balance","label":"Ecuación general de balance","type":"Ecuacion","tema":"1. Introducción y Balances","formula":"Acumulación = Entrada - Salida + Generación - Consumo","imagen":"./recursos/diagramas/balance_materia.png"}},
+      {"data":{"id":"case_pariahuanca","label":"Caso Minería Pariahuanca","type":"CasoReal","tema":"1. Introducción y Balances","industria":"Minería","problema":"200 t de cianuro no recuperadas","impacto_economico":"S/ 7 millones","imagen":"./recursos/casos/pariahuanca.png"}},
+      {"data":{"id":"alt_recirc_agua","label":"Recirculación de agua","type":"Alternativa","tema":"Transversal","descripcion":"Cerrar ciclos de agua para reducir captación fresca.","gana":"Menor huella hídrica","sacrifica":"Requiere control de impurezas","imagen":"./recursos/alternativas/recirc_agua.png"}}
+    ],
+    "aristas": [
+      {"data":{"id":"e1","source":"s1_tema","target":"p_materia","label":"INTRODUCE"}},
+      {"data":{"id":"e2","source":"p_materia","target":"eq_balance","label":"USA_ECUACION"}},
+      {"data":{"id":"e3","source":"case_pariahuanca","target":"p_materia","label":"EVIDENCIA_FALTA_DE"}},
+      {"data":{"id":"e4","source":"case_pariahuanca","target":"alt_recirc_agua","label":"SE_RESUELVE_CON"}}
+    ]
+  }
+}
