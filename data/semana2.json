@@ -1,0 +1,24 @@
+{
+  "semana": "Semana 2",
+  "tema": "2. 1ra y 2da Ley",
+  "elementos": {
+    "nodos": [
+      {"data": {"id": "s2_tema", "label": "Semana 2: Energía", "type": "Tema", "tema": "2. 1ra y 2da Ley"}},
+      {"data": {"id": "p_energia", "label": "Primera Ley (energía)", "type": "Principio", "tema": "2. 1ra y 2da Ley", "descripcion": "La energía se conserva: ΔU = Q - W."}},
+      {"data": {"id": "eq_energia", "label": "Balance de energía", "type": "Ecuacion", "tema": "2. 1ra y 2da Ley", "formula": "Entrada E - Salida E + Generación = Acumulación"}},
+      {"data": {"id": "v_entalpia", "label": "Entalpía (H)", "type": "Variable", "tema": "2. 1ra y 2da Ley", "unidad": "kJ/kg"}},
+      {"data": {"id": "op_secado", "label": "Secado", "type": "OperacionUnitaria", "tema": "2. 1ra y 2da Ley", "descripcion": "Eliminación de humedad usando calor."}},
+      {"data": {"id": "eq_secador", "label": "Secador rotatorio", "type": "Equipo", "tema": "2. 1ra y 2da Ley"}},
+      {"data": {"id": "alt_biomasa", "label": "Calor con biomasa", "type": "Alternativa", "tema": "Transversal", "gana": "Menor costo energético", "sacrifica": "Mayor control de emisiones"}}
+    ],
+    "aristas": [
+      {"data": {"id": "e2_1", "source": "s2_tema", "target": "p_energia", "label": "INTRODUCE"}},
+      {"data": {"id": "e2_2", "source": "p_energia", "target": "eq_energia", "label": "USA_ECUACION"}},
+      {"data": {"id": "e2_3", "source": "eq_energia", "target": "v_entalpia", "label": "USA_VARIABLE"}},
+      {"data": {"id": "e2_4", "source": "op_secado", "target": "eq_secador", "label": "REQUIERE_EQUIPO"}},
+      {"data": {"id": "e2_5", "source": "op_secado", "target": "eq_energia", "label": "CONSUME_ENERGIA"}},
+      {"data": {"id": "e2_6", "source": "alt_biomasa", "target": "eq_secador", "label": "ALTERNATIVA_PARA"}},
+      {"data": {"id": "e2_7", "source": "s2_tema", "target": "p_materia", "label": "RELACIONADO_CON"}}
+    ]
+  }
+}
