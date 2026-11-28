@@ -259,8 +259,6 @@
             </div>
         </aside>
     </div>
-
-    <script>
         let cy, allNodes = [], allEdges = [], selectedNode = null, currentMode = "all";
         let availableThemes = new Set();
 
@@ -304,43 +302,45 @@
             return parts.join("");
         }
 
-        // 1. Cargar el manifiesto
-        fetch("./manifest.json")
-            .then(r => r.ok ? r.json() : Promise.reject("No se encontró manifest.json"))
-            .then(manifest => {
-                // 2. Cargar todos los archivos JSON listados
-                const promises = manifest.archivos_datos.map(url => fetch(url).then(res => res.json()));
-                return Promise.all(promises);
-            })
-            .then(dataArray => {
-                // 3. Combinar todos los nodos y aristas
-                dataArray.forEach(data => {
-                    if (data.elementos) {
-                        allNodes = allNodes.concat(data.elementos.nodos || []);
-                        allEdges = allEdges.concat(data.elementos.aristas || []);
-                        if (data.tema) availableThemes.add(data.tema);
-                    }
-                });
-                
-                // Actualizar el select de temas dinámicamente con los temas encontrados
-                const themeSelect = document.getElementById("themeFilter");
-                availableThemes.forEach(theme => {
-                    if (!themeSelect.querySelector(`option[value="${theme}"]`)) {
-                        const opt = document.createElement("option");
-                        opt.value = theme;
-                        opt.textContent = theme;
-                        themeSelect.appendChild(opt);
-                    }
-                });
-
-                document.getElementById("loading").style.display = "none";
-                initGraph();
-            })
-            .catch(err => {
-                document.getElementById("loading").innerHTML = `<b>Error:</b> ${err}.<br>Asegúrate de que manifest.json y la carpeta data/ existan.`;
-            });
+        // ==========================================================
+        // DATOS EMBEBIDOS (Aquí agregas tus nuevos temas en el futuro)
+        // ==========================================================
+        const graphData = {
+            "tema": "1. Introducción y Balances",
+            "elementos": {
+                "nodos": [
+                    {"data":{"id":"s1_tema","label":"Semana 1: Introducción","type":"Tema","tema":"1. Introducción y Balances"}},
+                    {"data":{"id":"p_materia","label":"Conservación de la materia","type":"Principio","tema":"1. Introducción y Balances","descripcion":"La materia no se crea ni se destruye."}},
+                    {"data":{"id":"eq_balance","label":"Ecuación general de balance","type":"Ecuacion","tema":"1. Introducción y Balances","formula":"Acumulación = Entrada - Salida + Generación - Consumo","imagen":"./recursos/diagramas/balance_materia.png"}},
+                    {"data":{"id":"case_pariahuanca","label":"Caso Minería Pariahuanca","type":"CasoReal","tema":"1. Introducción y Balances","industria":"Minería","problema":"200 t de cianuro no recuperadas","impacto_economico":"S/ 7 millones","imagen":"./recursos/casos/pariahuanca.png"}},
+                    {"data":{"id":"alt_recirc_agua","label":"Recirculación de agua","type":"Alternativa","tema":"Transversal","descripcion":"Cerrar ciclos de agua.","gana":"Menor huella hídrica","sacrifica":"Requiere control de impurezas","imagen":"./recursos/alternativas/recirc_agua.png"}}
+                ],
+                "aristas": [
+                    {"data":{"id":"e1","source":"s1_tema","target":"p_materia","label":"INTRODUCE"}},
+                    {"data":{"id":"e2","source":"p_materia","target":"eq_balance","label":"USA_ECUACION"}},
+                    {"data":{"id":"e3","source":"case_pariahuanca","target":"p_materia","label":"EVIDENCIA_FALTA_DE"}},
+                    {"data":{"id":"e4","source":"case_pariahuanca","target":"alt_recirc_agua","label":"SE_RESUELVE_CON"}}
+                ]
+            }
+        };
 
         function initGraph() {
+            allNodes = graphData.elementos.nodos;
+            allEdges = graphData.elementos.aristas;
+            if (graphData.tema) availableThemes.add(graphData.tema);
+            
+            const themeSelect = document.getElementById("themeFilter");
+            availableThemes.forEach(theme => {
+                if (!themeSelect.querySelector(`option[value="${theme}"]`)) {
+                    const opt = document.createElement("option");
+                    opt.value = theme;
+                    opt.textContent = theme;
+                    themeSelect.appendChild(opt);
+                }
+            });
+
+            document.getElementById("loading").style.display = "none";
+            
             cy = cytoscape({
                 container: document.getElementById("cy"),
                 elements: [...allNodes, ...allEdges],
@@ -360,13 +360,12 @@
             buildFilters();
             buildLegend();
             bindEvents();
-            applyFilters(); // Inicia con filtros desmarcados
+            applyFilters();
         }
 
         function buildFilters() {
             const types = [...new Set(allNodes.map(n => n.data.type))].sort();
             const container = document.getElementById("typeFilters");
-            // INICIO DESMARCADO: checked = false
             container.innerHTML = types.map(type => `
                 <label class="filter-item">
                     <input type="checkbox" value="${esc(type)}" checked="false" />
@@ -463,6 +462,9 @@
                 <ul style="font-size:0.85rem; color:#cbd5e1;">${connections || "<li>Sin relaciones visibles.</li>"}</ul>
             `;
         }
-    </script>
+
+        // INICIAR EL GRAFO AL CARGAR LA PÁGINA
+        initGraph();
+
 </body>
 </html>
