@@ -259,8 +259,21 @@
             </div>
         </aside>
     </div>
+
+    <script>
+        // ==========================================================
+        // CONFIGURACIÓN DE MÓDULOS (semanas)
+        // Para AGREGAR una nueva semana:
+        //   1) Crea data/semana3.json con la misma estructura del JSON
+        //   2) Agrega "data/semana3.json" al array "archivos_datos" de manifest.json
+        // La página carga automáticamente todos los archivos listados en el manifiesto.
+        // ==========================================================
+        const MANIFEST_URL = "manifest.json";
+        const FALLBACK_DATA_FILES = ["data/semana1.json", "data/semana2.json"];
+
         let cy, allNodes = [], allEdges = [], selectedNode = null, currentMode = "all";
         let availableThemes = new Set();
+        let availableWeeks = new Set();
 
         const typeColors = {
             Tema: "#0f172a", Principio: "#2563eb", Ecuacion: "#1d4ed8", Variable: "#0284c7",
@@ -303,35 +316,88 @@
         }
 
         // ==========================================================
-        // DATOS EMBEBIDOS (Aquí agregas tus nuevos temas en el futuro)
+        // CARGA DINÁMICA DE MÓDULOS (semanas) desde data/*.json
+        // Cada archivo JSON tiene la estructura:
+        // { "semana": "Semana 1", "tema": "...", "elementos": { "nodos": [...], "aristas": [...] } }
         // ==========================================================
-        const graphData = {
-            "tema": "1. Introducción y Balances",
-            "elementos": {
-                "nodos": [
-                    {"data":{"id":"s1_tema","label":"Semana 1: Introducción","type":"Tema","tema":"1. Introducción y Balances"}},
-                    {"data":{"id":"p_materia","label":"Conservación de la materia","type":"Principio","tema":"1. Introducción y Balances","descripcion":"La materia no se crea ni se destruye."}},
-                    {"data":{"id":"eq_balance","label":"Ecuación general de balance","type":"Ecuacion","tema":"1. Introducción y Balances","formula":"Acumulación = Entrada - Salida + Generación - Consumo","imagen":"./recursos/diagramas/balance_materia.png"}},
-                    {"data":{"id":"case_pariahuanca","label":"Caso Minería Pariahuanca","type":"CasoReal","tema":"1. Introducción y Balances","industria":"Minería","problema":"200 t de cianuro no recuperadas","impacto_economico":"S/ 7 millones","imagen":"./recursos/casos/pariahuanca.png"}},
-                    {"data":{"id":"alt_recirc_agua","label":"Recirculación de agua","type":"Alternativa","tema":"Transversal","descripcion":"Cerrar ciclos de agua.","gana":"Menor huella hídrica","sacrifica":"Requiere control de impurezas","imagen":"./recursos/alternativas/recirc_agua.png"}}
-                ],
-                "aristas": [
-                    {"data":{"id":"e1","source":"s1_tema","target":"p_materia","label":"INTRODUCE"}},
-                    {"data":{"id":"e2","source":"p_materia","target":"eq_balance","label":"USA_ECUACION"}},
-                    {"data":{"id":"e3","source":"case_pariahuanca","target":"p_materia","label":"EVIDENCIA_FALTA_DE"}},
-                    {"data":{"id":"e4","source":"case_pariahuanca","target":"alt_recirc_agua","label":"SE_RESUELVE_CON"}}
-                ]
-            }
-        };
+        async function fetchJson(url) {
+            const res = await fetch(url, { cache: "no-store" });
+            if (!res.ok) throw new Error(`HTTP ${res.status} al cargar ${url}`);
+            return res.json();
+        }
 
-        function initGraph() {
-            allNodes = graphData.elementos.nodos;
-            allEdges = graphData.elementos.aristas;
-            if (graphData.tema) availableThemes.add(graphData.tema);
-            
+        async function loadDataFiles() {
+            let files = FALLBACK_DATA_FILES;
+            try {
+                const manifest = await fetchJson(MANIFEST_URL);
+                if (Array.isArray(manifest.archivos_datos) && manifest.archivos_datos.length) {
+                    files = manifest.archivos_datos;
+                }
+            } catch (err) {
+                console.warn("No se pudo leer manifest.json, usando lista por defecto.", err);
+            }
+
+            const results = await Promise.allSettled(files.map(f => fetchJson(f)));
+            const modules = [];
+            results.forEach((r, i) => {
+                if (r.status === "fulfilled") {
+                    modules.push(r.value);
+                } else {
+                    console.warn(`Modulo no disponible (se omite): ${files[i]}`, r.reason);
+                }
+            });
+            return modules;
+        }
+
+        function mergeModules(modules) {
+            const seenNodeIds = new Set();
+            const seenEdgeIds = new Set();
+            for (const mod of modules) {
+                const semana = mod.semana || "";
+                const nodos = (mod.elementos && mod.elementos.nodos) || [];
+                const aristas = (mod.elementos && mod.elementos.aristas) || [];
+                for (const n of nodos) {
+                    if (!n.data || !n.data.id || seenNodeIds.has(n.data.id)) continue;
+                    seenNodeIds.add(n.data.id);
+                    if (semana && !n.data.semana) n.data.semana = semana;
+                    allNodes.push(n);
+                    if (n.data.tema) availableThemes.add(n.data.tema);
+                    if (n.data.semana) availableWeeks.add(n.data.semana);
+                }
+                for (const e of aristas) {
+                    if (!e.data || !e.data.id || seenEdgeIds.has(e.data.id)) continue;
+                    if (!seenNodeIds.has(e.data.source) || !seenNodeIds.has(e.data.target)) {
+                        console.warn(`Arista "${e.data.id}" ignorada: nodo de origen/destino inexistente.`);
+                        continue;
+                    }
+                    seenEdgeIds.add(e.data.id);
+                    allEdges.push(e);
+                }
+            }
+        }
+
+        function showLoadError(message) {
+            const loading = document.getElementById("loading");
+            loading.innerHTML = `<i class="fas fa-triangle-exclamation fa-2x" style="color:#ef4444;"></i><br>${message}`;
+        }
+
+        async function initGraph() {
+            try {
+                const modules = await loadDataFiles();
+                if (!modules.length) {
+                    showLoadError("No se encontró ningún módulo de datos (revisa manifest.json y la carpeta data/).");
+                    return;
+                }
+                mergeModules(modules);
+            } catch (err) {
+                console.error(err);
+                showLoadError("Error inesperado al cargar los módulos de datos.");
+                return;
+            }
+
             const themeSelect = document.getElementById("themeFilter");
             availableThemes.forEach(theme => {
-                if (!themeSelect.querySelector(`option[value="${theme}"]`)) {
+                if (!themeSelect.querySelector(`option[value="${CSS.escape(theme)}"]`)) {
                     const opt = document.createElement("option");
                     opt.value = theme;
                     opt.textContent = theme;
@@ -339,10 +405,14 @@
                 }
             });
 
-            document.getElementById("loading").style.display = "none";
-            
+            if (typeof cytoscape === "undefined") {
+                showLoadError("No se pudo cargar la librería Cytoscape (revisa tu conexión a internet).");
+                return;
+            }
+
+            const cyContainer = document.getElementById("cy");
             cy = cytoscape({
-                container: document.getElementById("cy"),
+                container: cyContainer,
                 elements: [...allNodes, ...allEdges],
                 wheelSensitivity: 0.25,
                 style: [
@@ -361,6 +431,9 @@
             buildLegend();
             bindEvents();
             applyFilters();
+
+            // Ocultar el spinner solo cuando el grafo está listo
+            document.getElementById("loading").style.display = "none";
         }
 
         function buildFilters() {
@@ -368,7 +441,7 @@
             const container = document.getElementById("typeFilters");
             container.innerHTML = types.map(type => `
                 <label class="filter-item">
-                    <input type="checkbox" value="${esc(type)}" checked="false" />
+                    <input type="checkbox" value="${esc(type)}" checked />
                     <span class="dot" style="background:${colorForType(type)}"></span>
                     ${esc(type)}
                 </label>
@@ -464,7 +537,12 @@
         }
 
         // INICIAR EL GRAFO AL CARGAR LA PÁGINA
-        initGraph();
-
+        window.addEventListener("DOMContentLoaded", () => {
+            initGraph().catch(err => {
+                console.error(err);
+                showLoadError("No se pudo iniciar el grafo. Revisa la consola del navegador.");
+            });
+        });
+    </script>
 </body>
 </html>
