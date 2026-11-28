@@ -6,9 +6,9 @@
       {
         "data": {
           "id": "s1_tema",
-          "label": "Semana 1: Introducción",
+          "label": "Materia",
           "type": "Tema",
-          "tema": "1. Introducción y Balances"
+          "tema": "Balance de Materia"
         }
       },
       {
@@ -16,7 +16,7 @@
           "id": "p_materia",
           "label": "Conservación de la materia",
           "type": "Principio",
-          "tema": "1. Introducción y Balances",
+          "tema": "Balance de Materia",
           "descripcion": "La materia no se crea ni se destruye."
         }
       },
@@ -25,7 +25,7 @@
           "id": "eq_balance",
           "label": "Ecuación general de balance",
           "type": "Ecuacion",
-          "tema": "1. Introducción y Balances",
+          "tema": "Balance de Materia",
           "formula": "Acumulación = Entrada - Salida + Generación - Consumo",
           "imagen": "./recursos/diagramas/balance_materia.png"
         }
@@ -35,7 +35,7 @@
           "id": "case_pariahuanca",
           "label": "Caso Minería Pariahuanca",
           "type": "CasoReal",
-          "tema": "1. Introducción y Balances",
+          "tema": "Balance de Materia",
           "industria": "Minería",
           "problema": "200 t de cianuro no recuperadas",
           "impacto_economico": "S/ 7 millones",
