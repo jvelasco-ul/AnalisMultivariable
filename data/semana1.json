@@ -32,6 +32,16 @@
       },
       {
         "data": {
+          "id": "eqp_evaporador",
+          "label": "Evaporador de Triple Efecto",
+          "type": "Equipo",
+          "tema": "Operaciones Unitarias",
+          "variable_critica": "Presión de vacío y nivel de espuma",
+          "imagen": "./recursos/equipos/evaporador_efecto.png"
+        }
+      },
+      {
+        "data": {
           "id": "case_evap_leche",
           "label": "Pérdida en Evaporador Lácteo",
           "type": "CasoReal",
@@ -64,6 +74,18 @@
           "gana": "Reduce consumo de materia prima fresca hasta en 35%",
           "sacrifica": "Exige calcular el punto exacto de purga para no saturar el sistema",
           "imagen": "./recursos/alternativas/recirculacion_purga.png"
+        }
+      },
+      {
+        "data": {
+          "id": "alt_recirc_agua",
+          "label": "Recirculación de Agua / Condensados",
+          "type": "Alternativa",
+          "tema": "Transversal",
+          "descripcion": "Cerrar ciclos hídricos reutilizando condensados limpios en servicios auxiliares o limpieza.",
+          "gana": "Menor huella hídrica y ahorro en tratamiento de agua fresca",
+          "sacrifica": "Requiere monitoreo continuo de conductividad y pureza",
+          "imagen": "./recursos/alternativas/recirc_agua.png"
         }
       }
     ],
@@ -106,6 +128,30 @@
           "source": "eq_bm_comp",
           "target": "alt_purga_recirc",
           "label": "PERMITE_CALCULAR"
+        }
+      },
+      {
+        "data": {
+          "id": "e6",
+          "source": "eqp_evaporador",
+          "target": "case_evap_leche",
+          "label": "PRESENTA_FALLA"
+        }
+      },
+      {
+        "data": {
+          "id": "e7",
+          "source": "case_evap_leche",
+          "target": "alt_recirc_agua",
+          "label": "SE_RESUELVE_CON"
+        }
+      },
+      {
+        "data": {
+          "id": "e8",
+          "source": "eqp_evaporador",
+          "target": "alt_purga_recirc",
+          "label": "OPTIMIZA_CON"
         }
       }
     ]
