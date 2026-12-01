@@ -166,14 +166,21 @@
         .prop { font-size: 0.85rem; margin: 8px 0; line-height: 1.4; color: #cbd5e1; }
         .prop b { color: #fff; }
 
-        .recurso-visual {
-            margin: 12px 0; border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 10px; background: rgba(0, 0, 0, 0.4); overflow: hidden;
+        .recurso-visual a {
+            display: block;
+            text-decoration: none;
+            cursor: zoom-in;
         }
         .recurso-visual img {
             width: 100%; height: auto; display: block;
             max-height: 250px; object-fit: contain; background: #0f172a;
+            transition: transform 0.2s ease, opacity 0.2s ease;
         }
+        .recurso-visual a:hover img {
+            opacity: 0.9;
+            transform: scale(1.02);
+        }
+        
         .recurso-visual iframe { width: 100%; height: 200px; border: none; display: block; }
         .recurso-visual .recurso-caption {
             padding: 8px 10px; font-size: 0.8rem; color: #94a3b8;
@@ -305,7 +312,19 @@
         function renderRecurso(d) {
             const parts = [];
             if (d.imagen) {
-                parts.push(`<div class="recurso-visual"><img src="${esc(d.imagen)}" alt="${esc(d.descripcion_visual || d.label)}" onerror="this.parentElement.innerHTML='<div class=\\'recurso-caption\\'>Imagen no encontrada</div>'" /><div class="recurso-caption">${esc(d.descripcion_visual || "Recurso visual")}</div></div>`);
+                parts.push(`
+                    <div class="recurso-visual">
+                        <a href="${esc(d.imagen)}" target="_blank" rel="noopener noreferrer" title="Clic para abrir imagen completa en una nueva pestaña">
+                            <img src="${esc(d.imagen)}" alt="${esc(d.descripcion_visual || d.label)}" onerror="this.closest('.recurso-visual').innerHTML='<div class=\\'recurso-caption\\'>Imagen no encontrada</div>'" />
+                        </a>
+                        <div class="recurso-caption" style="display:flex; justify-content:space-between; align-items:center;">
+                            <span>${esc(d.descripcion_visual || "Recurso visual")}</span>
+                            <a href="${esc(d.imagen)}" target="_blank" rel="noopener noreferrer" style="color:#66b3ff; font-size:0.75rem; white-space:nowrap; margin-left:8px;">
+                                <i class="fas fa-external-link-alt"></i> Ampliar
+                            </a>
+                        </div>
+                    </div>
+                `);
             }
             if (d.video) {
                 parts.push(`<div class="recurso-visual"><iframe src="${esc(d.video)}" allowfullscreen></iframe><div class="recurso-caption">Video explicativo</div></div>`);
@@ -314,7 +333,7 @@
             if (d.enlace) parts.push(`<a class="recurso-link" href="${esc(d.enlace)}" target="_blank">🔗 ${esc(d.enlace_texto || "Enlace")}</a>`);
             return parts.join("");
         }
-
+        
         // ==========================================================
         // CARGA DINÁMICA DE MÓDULOS (semanas) desde data/*.json
         // Cada archivo JSON tiene la estructura:
