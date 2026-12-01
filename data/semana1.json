@@ -1,57 +1,69 @@
 {
   "semana": "Semana 1",
-  "tema": "1. Introducción y Balances",
+  "tema": "1. Balance de Materiales en Procesos Industriales",
   "elementos": {
     "nodos": [
       {
         "data": {
-          "id": "s1_tema",
-          "label": "Materia",
+          "id": "s1_tema_bm",
+          "label": "Balance de Materiales",
           "type": "Tema",
           "tema": "Balance de Materia"
         }
       },
       {
         "data": {
-          "id": "p_materia",
-          "label": "Conservación de la materia",
+          "id": "p_estacionario",
+          "label": "Régimen Estacionario",
           "type": "Principio",
           "tema": "Balance de Materia",
-          "descripcion": "La materia no se crea ni se destruye."
+          "descripcion": "En procesos continuos estables, la acumulación es cero: Entrada = Salida."
         }
       },
       {
         "data": {
-          "id": "eq_balance",
-          "label": "Ecuación general de balance",
+          "id": "eq_bm_comp",
+          "label": "Balance por Componente",
           "type": "Ecuacion",
           "tema": "Balance de Materia",
-          "formula": "Acumulación = Entrada - Salida + Generación - Consumo",
-          "imagen": "./recursos/diagramas/balance_materia.png"
+          "formula": "F * x_F = P * x_P + W * x_W",
+          "imagen": "./recursos/diagramas/balance_componente.png"
         }
       },
       {
         "data": {
-          "id": "case_pariahuanca",
-          "label": "Caso Minería Pariahuanca",
+          "id": "case_evap_leche",
+          "label": "Pérdida en Evaporador Lácteo",
           "type": "CasoReal",
           "tema": "Balance de Materia",
-          "industria": "Minería",
-          "problema": "200 t de cianuro no recuperadas",
-          "impacto_economico": "S/ 7 millones",
-          "imagen": "./recursos/casos/pariahuanca.png"
+          "industria": "Alimentos",
+          "problema": "Arrastre de 12% de sólidos totales en la corriente de vapor condensado",
+          "impacto_economico": "S/ 450,000 / año",
+          "imagen": "./recursos/casos/evaporador_lacteo.png"
         }
       },
       {
         "data": {
-          "id": "alt_recirc_agua",
-          "label": "Recirculación de agua",
+          "id": "alt_demister",
+          "label": "Separador de Niebla (Demister)",
+          "type": "Alternativa",
+          "tema": "Operaciones Unitarias",
+          "descripcion": "Malla coalescente en el domo del evaporador para retener gotas de producto.",
+          "gana": "Recupera 98% de sólidos perdidos y reduce carga orgánica en efluentes",
+          "sacrifica": "Genera caída de presión y requiere limpieza CIP frecuente",
+          "imagen": "./recursos/alternativas/demister.png"
+        }
+      },
+      {
+        "data": {
+          "id": "alt_purga_recirc",
+          "label": "Lazo de Recirculación con Purga",
           "type": "Alternativa",
           "tema": "Transversal",
-          "descripcion": "Cerrar ciclos de agua para reducir captación fresca.",
-          "gana": "Menor huella hídrica",
-          "sacrifica": "Requiere control de impurezas",
-          "imagen": "./recursos/alternativas/recirc_agua.png"
+          "descripcion": "Reutilizar corrientes intermedias purgando una fracción para evitar acumulación de inertes.",
+          "gana": "Reduce consumo de materia prima fresca hasta en 35%",
+          "sacrifica": "Exige calcular el punto exacto de purga para no saturar el sistema",
+          "imagen": "./recursos/alternativas/recirculacion_purga.png"
         }
       }
     ],
@@ -59,33 +71,41 @@
       {
         "data": {
           "id": "e1",
-          "source": "s1_tema",
-          "target": "p_materia",
+          "source": "s1_tema_bm",
+          "target": "p_estacionario",
           "label": "INTRODUCE"
         }
       },
       {
         "data": {
           "id": "e2",
-          "source": "p_materia",
-          "target": "eq_balance",
+          "source": "p_estacionario",
+          "target": "eq_bm_comp",
           "label": "USA_ECUACION"
         }
       },
       {
         "data": {
           "id": "e3",
-          "source": "case_pariahuanca",
-          "target": "p_materia",
+          "source": "case_evap_leche",
+          "target": "eq_bm_comp",
           "label": "EVIDENCIA_FALTA_DE"
         }
       },
       {
         "data": {
           "id": "e4",
-          "source": "case_pariahuanca",
-          "target": "alt_recirc_agua",
+          "source": "case_evap_leche",
+          "target": "alt_demister",
           "label": "SE_RESUELVE_CON"
+        }
+      },
+      {
+        "data": {
+          "id": "e5",
+          "source": "eq_bm_comp",
+          "target": "alt_purga_recirc",
+          "label": "PERMITE_CALCULAR"
         }
       }
     ]
