@@ -1,24 +1,207 @@
 {
   "semana": "Semana 2",
-  "tema": "2. 1ra y 2da Ley",
+  "tema": "2. 1ra y 2da Ley de la Termodinámica",
   "elementos": {
     "nodos": [
-      {"data": {"id": "s2_tema", "label": "Semana 2: Energía", "type": "Tema", "tema": "2. 1ra y 2da Ley"}},
-      {"data": {"id": "p_energia", "label": "Primera Ley (energía)", "type": "Principio", "tema": "2. 1ra y 2da Ley", "descripcion": "La energía se conserva: ΔU = Q - W."}},
-      {"data": {"id": "eq_energia", "label": "Balance de energía", "type": "Ecuacion", "tema": "2. 1ra y 2da Ley", "formula": "Entrada E - Salida E + Generación = Acumulación"}},
-      {"data": {"id": "v_entalpia", "label": "Entalpía (H)", "type": "Variable", "tema": "2. 1ra y 2da Ley", "unidad": "kJ/kg"}},
-      {"data": {"id": "op_secado", "label": "Secado", "type": "OperacionUnitaria", "tema": "2. 1ra y 2da Ley", "descripcion": "Eliminación de humedad usando calor."}},
-      {"data": {"id": "eq_secador", "label": "Secador rotatorio", "type": "Equipo", "tema": "2. 1ra y 2da Ley"}},
-      {"data": {"id": "alt_biomasa", "label": "Calor con biomasa", "type": "Alternativa", "tema": "Transversal", "gana": "Menor costo energético", "sacrifica": "Mayor control de emisiones"}}
+      {
+        "data": {
+          "id": "s2_tema",
+          "label": "Semana 2: Energía",
+          "type": "Tema",
+          "tema": "2. 1ra y 2da Ley"
+        }
+      },
+      {
+        "data": {
+          "id": "p_energia",
+          "label": "Primera Ley (Conservación)",
+          "type": "Principio",
+          "tema": "2. 1ra y 2da Ley",
+          "descripcion": "La energía no se crea ni se destruye, solo se transforma: ΔU = Q - W."
+        }
+      },
+      {
+        "data": {
+          "id": "p_segunda_ley",
+          "label": "Segunda Ley (Irreversibilidad)",
+          "type": "Principio",
+          "tema": "2. 1ra y 2da Ley",
+          "descripcion": "Toda transferencia de calor tiene pérdidas por entropía; la calidad de la energía se degrada."
+        }
+      },
+      {
+        "data": {
+          "id": "eq_energia",
+          "label": "Balance de Energía Abierto",
+          "type": "Ecuacion",
+          "tema": "2. 1ra y 2da Ley",
+          "formula": "Q - W = Σ(m_sal · H_sal) - Σ(m_ent · H_ent)",
+          "imagen": "./recursos/diagramas/balance_energia.png"
+        }
+      },
+      {
+        "data": {
+          "id": "v_entalpia",
+          "label": "Entalpía (H)",
+          "type": "Variable",
+          "tema": "2. 1ra y 2da Ley",
+          "unidad": "kJ/kg",
+          "descripcion": "Energía total de una corriente fluida (energía interna + trabajo de flujo)."
+        }
+      },
+      {
+        "data": {
+          "id": "op_secado",
+          "label": "Secado Industrial",
+          "type": "OperacionUnitaria",
+          "tema": "2. 1ra y 2da Ley",
+          "descripcion": "Eliminación térmica de humedad mediante transferencia simultánea de calor y masa."
+        }
+      },
+      {
+        "data": {
+          "id": "eqp_secador",
+          "label": "Secador Rotatorio",
+          "type": "Equipo",
+          "tema": "Operaciones Unitarias",
+          "variable_critica": "Temperatura de gases de salida y tiempo de residencia",
+          "imagen": "./recursos/equipos/secador_rotatorio.png"
+        }
+      },
+      {
+        "data": {
+          "id": "case_secador_gases",
+          "label": "Fuga Térmica en Secador",
+          "type": "CasoReal",
+          "tema": "2. 1ra y 2da Ley",
+          "industria": "Pesquera / Agroindustria",
+          "problema": "Gases de chimenea liberados a 180 °C sin aprovechamiento térmico (eficiencia < 55%)",
+          "impacto_economico": "S/ 620,000 / año en exceso de gas natural",
+          "imagen": "./recursos/casos/secador_gases.png"
+        }
+      },
+      {
+        "data": {
+          "id": "alt_biomasa",
+          "label": "Calor con Biomasa",
+          "type": "Alternativa",
+          "tema": "Transversal",
+          "descripcion": "Sustituir combustibles fósiles por residuos agroindustriales (cáscara, bagazo, pellet).",
+          "gana": "Menor costo energético por kWh térmico y menor huella de carbono",
+          "sacrifica": "Mayor control de emisiones particuladas y manejo de cenizas",
+          "imagen": "./recursos/alternativas/calor_biomasa.png"
+        }
+      },
+      {
+        "data": {
+          "id": "alt_recup_calor",
+          "label": "Recuperación de Calor Residual",
+          "type": "Alternativa",
+          "tema": "Transversal",
+          "descripcion": "Precalentar el aire de ingreso usando los gases calientes de salida mediante un intercambiador.",
+          "gana": "Reduce consumo de combustible entre 15% y 25% (mejora eficiencia de 2da Ley)",
+          "sacrifica": "Inversión inicial en intercambiador y riesgo de condensación ácida en chimenea",
+          "imagen": "./recursos/alternativas/recuperacion_calor.png"
+        }
+      }
     ],
     "aristas": [
-      {"data": {"id": "e2_1", "source": "s2_tema", "target": "p_energia", "label": "INTRODUCE"}},
-      {"data": {"id": "e2_2", "source": "p_energia", "target": "eq_energia", "label": "USA_ECUACION"}},
-      {"data": {"id": "e2_3", "source": "eq_energia", "target": "v_entalpia", "label": "USA_VARIABLE"}},
-      {"data": {"id": "e2_4", "source": "op_secado", "target": "eq_secador", "label": "REQUIERE_EQUIPO"}},
-      {"data": {"id": "e2_5", "source": "op_secado", "target": "eq_energia", "label": "CONSUME_ENERGIA"}},
-      {"data": {"id": "e2_6", "source": "alt_biomasa", "target": "eq_secador", "label": "ALTERNATIVA_PARA"}},
-      {"data": {"id": "e2_7", "source": "s2_tema", "target": "p_materia", "label": "RELACIONADO_CON"}}
+      {
+        "data": {
+          "id": "e2_1",
+          "source": "s2_tema",
+          "target": "p_energia",
+          "label": "INTRODUCE"
+        }
+      },
+      {
+        "data": {
+          "id": "e2_1b",
+          "source": "s2_tema",
+          "target": "p_segunda_ley",
+          "label": "INTRODUCE"
+        }
+      },
+      {
+        "data": {
+          "id": "e2_2",
+          "source": "p_energia",
+          "target": "eq_energia",
+          "label": "USA_ECUACION"
+        }
+      },
+      {
+        "data": {
+          "id": "e2_3",
+          "source": "eq_energia",
+          "target": "v_entalpia",
+          "label": "USA_VARIABLE"
+        }
+      },
+      {
+        "data": {
+          "id": "e2_4",
+          "source": "op_secado",
+          "target": "eqp_secador",
+          "label": "REQUIERE_EQUIPO"
+        }
+      },
+      {
+        "data": {
+          "id": "e2_5",
+          "source": "op_secado",
+          "target": "eq_energia",
+          "label": "CONSUME_ENERGIA"
+        }
+      },
+      {
+        "data": {
+          "id": "e2_6",
+          "source": "eqp_secador",
+          "target": "case_secador_gases",
+          "label": "PRESENTA_FALLA"
+        }
+      },
+      {
+        "data": {
+          "id": "e2_7",
+          "source": "case_secador_gases",
+          "target": "p_segunda_ley",
+          "label": "EVIDENCIA_PERDIDA_DE"
+        }
+      },
+      {
+        "data": {
+          "id": "e2_8",
+          "source": "case_secador_gases",
+          "target": "alt_recup_calor",
+          "label": "SE_RESUELVE_CON"
+        }
+      },
+      {
+        "data": {
+          "id": "e2_9",
+          "source": "eqp_secador",
+          "target": "alt_biomasa",
+          "label": "OPTIMIZA_CON"
+        }
+      },
+      {
+        "data": {
+          "id": "e2_10",
+          "source": "s2_tema",
+          "target": "p_materia",
+          "label": "RELACIONADO_CON"
+        }
+      },
+      {
+        "data": {
+          "id": "e2_11",
+          "source": "eqp_evaporador",
+          "target": "alt_recup_calor",
+          "label": "OPTIMIZA_CON"
+        }
+      }
     ]
   }
 }
