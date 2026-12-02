@@ -1,0 +1,1062 @@
+{
+  "semana": "Semana 1",
+  "tema": "1. Balance de Materiales: Causas Raíz de Errores y Fallas",
+  "elementos": {
+    "nodos": [
+      {
+        "data": {
+          "id": "rz_humano",
+          "label": "Errores Humanos",
+          "type": "RaizProblema",
+          "tema": "Balance de Materia",
+          "descripcion": "Acciones u omisiones de personas que hacen que la entrada, la salida o la acumulación real de materia difiera de lo planificado.",
+          "contribucion_referencial": "Se cita con frecuencia que 70–80% de los incidentes industriales tienen un componente humano (cifra de literatura; validar la fuente antes de proyectarla en clase).",
+          "nota_porcentajes": "Los pesos de los subtipos son estimaciones didácticas para comparar magnitudes. Calibrarlos con los registros de incidentes y análisis de causa raíz de una planta real."
+        }
+      },
+      {
+        "data": {
+          "id": "rz_medicion",
+          "label": "Fallas de Medición y Datos",
+          "type": "RaizProblema",
+          "tema": "Balance de Materia",
+          "descripcion": "Lo que el balance 've' no coincide con lo que ocurre en el proceso: sensores, muestreo, cálculo y unidades."
+        }
+      },
+      {
+        "data": {
+          "id": "rz_equipos",
+          "label": "Fallas de Equipos y Proceso",
+          "type": "RaizProblema",
+          "tema": "Balance de Materia",
+          "descripcion": "Pérdidas, acumulaciones o desvíos físicos de materia que no figuran en el diagrama de flujo."
+        }
+      },
+      {
+        "data": {
+          "id": "rz_organizacional",
+          "label": "Factores Organizacionales",
+          "type": "RaizProblema",
+          "tema": "Balance de Materia",
+          "descripcion": "Decisiones de gestión que crean las condiciones para que los otros errores ocurran y no se detecten."
+        }
+      },
+      {
+        "data": {
+          "id": "eh_capacitacion",
+          "label": "Falta de Capacitación",
+          "type": "ErrorHumano",
+          "tema": "Balance de Materia",
+          "peso_relativo_pct": 25,
+          "base_porcentaje": "Estimación didáctica (baja confianza)",
+          "descripcion": "El operador no tiene el modelo mental del proceso (qué entra, qué sale, qué se acumula) o no domina arranques y emergencias.",
+          "clasificacion": "Error basado en conocimiento",
+          "ejemplo_tipico": "Alimentar un equipo sin verificar que existe una salida de producto."
+        }
+      },
+      {
+        "data": {
+          "id": "eh_retroalimentacion",
+          "label": "Falta de Retroalimentación y Comunicación",
+          "type": "ErrorHumano",
+          "tema": "Balance de Materia",
+          "peso_relativo_pct": 25,
+          "base_porcentaje": "Estimación didáctica (baja confianza)",
+          "descripcion": "La información de estado no llega a quien decide: relevo de turno incompleto, alarmas ignoradas, bitácoras sin datos.",
+          "clasificacion": "Falla de comunicación",
+          "ejemplo_tipico": "Un turno no informa que una línea quedó aislada o un equipo quedó en mantenimiento."
+        }
+      },
+      {
+        "data": {
+          "id": "eh_procedimientos",
+          "label": "Procedimientos Deficientes o Ambiguos",
+          "type": "ErrorHumano",
+          "tema": "Balance de Materia",
+          "peso_relativo_pct": 20,
+          "base_porcentaje": "Estimación didáctica (baja confianza)",
+          "descripcion": "El procedimiento es incompleto, está desactualizado o no refleja cómo se opera de verdad.",
+          "clasificacion": "Error basado en reglas",
+          "ejemplo_tipico": "Un procedimiento de arranque sin criterio de nivel máximo ni balance de volúmenes."
+        }
+      },
+      {
+        "data": {
+          "id": "eh_fatiga",
+          "label": "Fatiga y Sobrecarga de Tareas",
+          "type": "ErrorHumano",
+          "tema": "Balance de Materia",
+          "peso_relativo_pct": 15,
+          "base_porcentaje": "Estimación didáctica (baja confianza)",
+          "descripcion": "Turnos largos, pocas personas o demasiadas tareas simultáneas: aumentan descuidos y olvidos.",
+          "clasificacion": "Descuido / olvido",
+          "ejemplo_tipico": "Dejar una válvula en posición equivocada tras una tarea manual."
+        }
+      },
+      {
+        "data": {
+          "id": "eh_intencional",
+          "label": "Errores Intencionales (Violaciones)",
+          "type": "ErrorHumano",
+          "tema": "Balance de Materia",
+          "peso_relativo_pct": 10,
+          "base_porcentaje": "Estimación didáctica (baja confianza)",
+          "descripcion": "Desvíos deliberados del procedimiento, normalmente para producir más rápido o evitar una molestia, sin intención de causar daño.",
+          "clasificacion": "Violación"
+        }
+      },
+      {
+        "data": {
+          "id": "eh_int_bypass",
+          "label": "Desactivación de Alarmas y Enclavamientos",
+          "type": "ErrorHumano",
+          "tema": "Balance de Materia",
+          "nivel": "Subtipo de violación",
+          "descripcion": "Puentear o inhibir una protección 'temporalmente' porque dispara demasiado o frena la producción."
+        }
+      },
+      {
+        "data": {
+          "id": "eh_int_registros",
+          "label": "Manipulación o Relleno de Registros",
+          "type": "ErrorHumano",
+          "tema": "Balance de Materia",
+          "nivel": "Subtipo de violación",
+          "descripcion": "Anotar valores sin medirlos o ajustar lecturas para que el balance 'cuadre'. Oculta la señal que alertaría de una fuga o un sesgo."
+        }
+      },
+      {
+        "data": {
+          "id": "eh_int_atajo",
+          "label": "Atajos Operativos por Producción",
+          "type": "ErrorHumano",
+          "tema": "Balance de Materia",
+          "nivel": "Subtipo de violación",
+          "descripcion": "Saltar pasos de verificación (muestreo, purga, confirmación de nivel) para ganar tiempo."
+        }
+      },
+      {
+        "data": {
+          "id": "eh_ihm",
+          "label": "Interfaz Humano-Máquina Deficiente",
+          "type": "ErrorHumano",
+          "tema": "Balance de Materia",
+          "peso_relativo_pct": 5,
+          "base_porcentaje": "Estimación didáctica (baja confianza)",
+          "descripcion": "Pantallas, alarmas o indicadores que inducen al error: inundación de alarmas, rangos de indicación limitados, unidades poco claras.",
+          "clasificacion": "Error inducido por diseño"
+        }
+      },
+      {
+        "data": {
+          "id": "fm_deriva",
+          "label": "Deriva de Calibración",
+          "type": "FalloMedicion",
+          "tema": "Balance de Materia",
+          "descripcion": "El instrumento se desvía lentamente de la lectura real por desgaste, temperatura o falta de calibración.",
+          "efecto_en_balance": "Sesgo sistemático en F, P o W: el balance 'no cierra' y se atribuye a mermas."
+        }
+      },
+      {
+        "data": {
+          "id": "fm_rango",
+          "label": "Indicador con Rango Limitado o Atascado",
+          "type": "FalloMedicion",
+          "tema": "Balance de Materia",
+          "descripcion": "El medidor solo cubre una parte del rango real o queda bloqueado en un valor.",
+          "efecto_en_balance": "El operador cree que el inventario es normal cuando el nivel real está fuera del rango medido."
+        }
+      },
+      {
+        "data": {
+          "id": "fm_taponamiento",
+          "label": "Línea de Impulso Taponada o Congelada",
+          "type": "FalloMedicion",
+          "tema": "Balance de Materia",
+          "descripcion": "El transmisor de presión o nivel recibe una señal falsa por obstrucción o congelamiento de la toma.",
+          "efecto_en_balance": "Lectura plana o desfasada que parece estable."
+        }
+      },
+      {
+        "data": {
+          "id": "fm_compensacion",
+          "label": "Medición sin Compensación de Densidad o Temperatura",
+          "type": "FalloMedicion",
+          "tema": "Balance de Materia",
+          "descripcion": "Se usa un caudal volumétrico como si fuera másico sin corregir densidad, temperatura o composición.",
+          "efecto_en_balance": "Error sistemático al pasar de m³/h a kg/h en la ecuación de balance."
+        }
+      },
+      {
+        "data": {
+          "id": "fm_muestreo",
+          "label": "Muestra No Representativa o Error de Laboratorio",
+          "type": "FalloMedicion",
+          "tema": "Balance de Materia",
+          "descripcion": "Muestra tomada en un punto o momento no representativo, o análisis con método no validado.",
+          "efecto_en_balance": "Falsea las composiciones x_F, x_P, x_W del balance por componente."
+        }
+      },
+      {
+        "data": {
+          "id": "fm_unidades",
+          "label": "Error de Unidades o Base de Cálculo",
+          "type": "FalloMedicion",
+          "tema": "Balance de Materia",
+          "descripcion": "Mezclar fracción másica con molar, base seca con húmeda, o m³ con kg.",
+          "efecto_en_balance": "Error del orden de un factor entero, a veces confundido con una falla del proceso."
+        }
+      },
+      {
+        "data": {
+          "id": "fe_fuga",
+          "label": "Fugas y Pérdidas No Contabilizadas",
+          "type": "FalloEquipo",
+          "tema": "Balance de Materia",
+          "descripcion": "Materia que sale por sellos, bridas, drenajes o venteos y no figura como corriente en el balance."
+        }
+      },
+      {
+        "data": {
+          "id": "fe_valvula",
+          "label": "Válvulas que Pasan o Bypass Abierto",
+          "type": "FalloEquipo",
+          "tema": "Balance de Materia",
+          "descripcion": "Una válvula 'cerrada' deja pasar flujo, o un bypass olvidado abierto desvía materia."
+        }
+      },
+      {
+        "data": {
+          "id": "fe_ensuciamiento",
+          "label": "Ensuciamiento (Fouling) y Depósitos",
+          "type": "FalloEquipo",
+          "tema": "Balance de Materia",
+          "descripcion": "Depósitos que reducen el área o el volumen efectivo y retienen materia dentro del equipo."
+        }
+      },
+      {
+        "data": {
+          "id": "fe_acumulacion",
+          "label": "Acumulación de Inertes o Impurezas",
+          "type": "FalloEquipo",
+          "tema": "Balance de Materia",
+          "descripcion": "En lazos con recirculación, un componente que no sale del sistema se concentra hasta degradar el proceso."
+        }
+      },
+      {
+        "data": {
+          "id": "fe_arrastre",
+          "label": "Arrastre de Producto (Carry-over)",
+          "type": "FalloEquipo",
+          "tema": "Balance de Materia",
+          "descripcion": "Gotas o espuma salen con la corriente de vapor o gas y no con el producto."
+        }
+      },
+      {
+        "data": {
+          "id": "fe_proteccion",
+          "label": "Protección Independiente Inoperativa",
+          "type": "FalloEquipo",
+          "tema": "Balance de Materia",
+          "descripcion": "La alarma de alto nivel o el enclavamiento no actúa cuando se necesita, por falla oculta o por no estar probado."
+        }
+      },
+      {
+        "data": {
+          "id": "fo_presion",
+          "label": "Presión de Producción y Recorte de Costos",
+          "type": "FactorOrganizacional",
+          "tema": "Balance de Materia",
+          "descripcion": "Se posterga mantenimiento, instrumentación y capacitación para sostener metas de producción o presupuesto."
+        }
+      },
+      {
+        "data": {
+          "id": "fo_moc",
+          "label": "Cambios sin Gestión del Cambio (MOC)",
+          "type": "FactorOrganizacional",
+          "tema": "Balance de Materia",
+          "descripcion": "Modificaciones de equipos, rangos o procedimientos sin revisar su efecto sobre el balance y la seguridad."
+        }
+      },
+      {
+        "data": {
+          "id": "fo_aprendizaje",
+          "label": "Falta de Aprendizaje de Incidentes Previos",
+          "type": "FactorOrganizacional",
+          "tema": "Balance de Materia",
+          "descripcion": "Casi-accidentes no reportados o sin seguimiento: la misma falla vuelve a ocurrir."
+        }
+      },
+      {
+        "data": {
+          "id": "case_texascity",
+          "label": "BP Texas City (2005)",
+          "type": "CasoReal",
+          "tema": "Balance de Materia",
+          "industria": "Refinación de petróleo",
+          "anio": 2005,
+          "problema": "Sobrellenado de una columna separadora durante el arranque: entró líquido durante horas sin salida suficiente, el indicador de nivel cubría solo un rango corto y la alarma de alto nivel no funcionó.",
+          "impacto": "15 fallecidos y unos 180 heridos",
+          "leccion_balance": "Entrada sostenida sin salida verificada es acumulación. Un simple balance de volúmenes alimentados vs. extraídos lo habría mostrado.",
+          "verificacion": "Documentado",
+          "fuente": "U.S. Chemical Safety Board, Informe No. 2005-04-I-TX (2007)"
+        }
+      },
+      {
+        "data": {
+          "id": "case_buncefield",
+          "label": "Depósito Buncefield (2005)",
+          "type": "CasoReal",
+          "tema": "Balance de Materia",
+          "industria": "Almacenamiento de combustibles",
+          "anio": 2005,
+          "problema": "Sobrellenado de un tanque de gasolina: el medidor de nivel quedó atascado y el interruptor independiente de alto nivel no actuó.",
+          "impacto": "Explosión e incendio de varios tanques; 43 heridos, sin fallecidos",
+          "leccion_balance": "El nivel medido era falso y no había una segunda medición independiente que contradijera el dato.",
+          "verificacion": "Documentado",
+          "fuente": "Buncefield Major Incident Investigation Board, Informe final (2008)"
+        }
+      },
+      {
+        "data": {
+          "id": "case_piper",
+          "label": "Piper Alpha (1988)",
+          "type": "CasoReal",
+          "tema": "Balance de Materia",
+          "industria": "Petróleo y gas costa afuera",
+          "anio": 1988,
+          "problema": "Una bomba fue puesta en servicio por el turno siguiente sin saber que su válvula de alivio había sido retirada por mantenimiento. Hubo fuga de condensado.",
+          "impacto": "167 fallecidos",
+          "leccion_balance": "La información sobre qué equipo estaba disponible no pasó de un turno a otro: falla de retroalimentación.",
+          "verificacion": "Documentado",
+          "fuente": "Informe Cullen (1990)"
+        }
+      },
+      {
+        "data": {
+          "id": "case_bhopal",
+          "label": "Bhopal – Union Carbide (1984)",
+          "type": "CasoReal",
+          "tema": "Balance de Materia",
+          "industria": "Química",
+          "anio": 1984,
+          "problema": "Ingreso de agua a un tanque de isocianato de metilo (la causa exacta del ingreso sigue en disputa) con sistemas de protección fuera de servicio, mantenimiento reducido y personal poco capacitado.",
+          "impacto": "Miles de víctimas mortales (las cifras varían según la fuente)",
+          "leccion_balance": "Una corriente no prevista (agua) entró al sistema y las protecciones que habrían limitado la reacción no estaban disponibles.",
+          "verificacion": "Documentado; cifras de víctimas discutidas"
+        }
+      },
+      {
+        "data": {
+          "id": "case_balance_ilustrativo",
+          "label": "Balance que No Cierra (caso didáctico)",
+          "type": "CasoReal",
+          "tema": "Balance de Materia",
+          "industria": "Genérica",
+          "problema": "Una planta reporta una diferencia de 8% entre materia alimentada y producto más residuos, y la atribuye a 'mermas' durante meses.",
+          "causa_descubierta": "Un caudalímetro de entrada con deriva positiva y una válvula de purga que pasaba.",
+          "leccion_balance": "Cerrar el balance con datos independientes separa el error de medición de la pérdida física.",
+          "verificacion": "Ilustrativo: no corresponde a una planta específica; las cifras son de ejemplo"
+        }
+      },
+      {
+        "data": {
+          "id": "case_bypass_ilustrativo",
+          "label": "Alarma de Nivel Puenteada 'Temporalmente' (caso didáctico)",
+          "type": "CasoReal",
+          "tema": "Balance de Materia",
+          "industria": "Genérica",
+          "problema": "Se inhibe una alarma de alto nivel que disparaba falsamente y nadie vuelve a habilitarla. Meses después, un llenado excede el nivel.",
+          "leccion_balance": "Una violación aparentemente inofensiva elimina la última defensa antes del sobrellenado.",
+          "verificacion": "Ilustrativo: patrón frecuente en análisis de incidentes, no un caso concreto"
+        }
+      },
+      {
+        "data": {
+          "id": "alt_redundancia",
+          "label": "Redundancia de Medición Independiente",
+          "type": "Alternativa",
+          "tema": "Transversal",
+          "descripcion": "Dos o tres instrumentos de principios distintos para la misma variable, con comparación automática.",
+          "gana": "Detecta deriva, atascamientos y lecturas falsas antes de que afecten el balance",
+          "sacrifica": "Mayor costo de instalación y calibración; requiere decidir qué lectura se considera válida"
+        }
+      },
+      {
+        "data": {
+          "id": "alt_conciliacion",
+          "label": "Conciliación de Datos y Cierre de Balance en Línea",
+          "type": "Alternativa",
+          "tema": "Transversal",
+          "descripcion": "Ajustar mediciones con el balance de materia y detectar de forma automática inconsistencias.",
+          "gana": "Localiza fugas y sesgos de instrumentos con el mismo balance de la clase",
+          "sacrifica": "Requiere un modelo correcto y personal que interprete las alertas"
+        }
+      },
+      {
+        "data": {
+          "id": "alt_relevo",
+          "label": "Relevo de Turno Estructurado",
+          "type": "Alternativa",
+          "tema": "Transversal",
+          "descripcion": "Formato obligatorio con estado de equipos, aislamientos, desviaciones y tareas pendientes, con confirmación verbal.",
+          "gana": "Reduce la pérdida de información entre turnos",
+          "sacrifica": "Agrega tiempo al cambio de turno y exige disciplina para no volverse un trámite"
+        }
+      },
+      {
+        "data": {
+          "id": "alt_simulador",
+          "label": "Entrenamiento en Simulador de Arranque y Emergencias",
+          "type": "Alternativa",
+          "tema": "Transversal",
+          "descripcion": "Practicar arranques, paradas y desvíos en un entorno simulado antes de operar.",
+          "gana": "Construye el modelo mental del proceso y permite errar sin consecuencias",
+          "sacrifica": "Costo del simulador y tiempo de formación; solo sirve si el modelo representa la planta real"
+        }
+      },
+      {
+        "data": {
+          "id": "alt_sis",
+          "label": "Sistema Instrumentado de Seguridad Independiente",
+          "type": "Alternativa",
+          "tema": "Transversal",
+          "descripcion": "Alarma y enclavamiento de alto nivel separados del control básico, con pruebas periódicas.",
+          "gana": "Una defensa que no depende del mismo sensor ni del operador",
+          "sacrifica": "Costo, pruebas que dejan el sistema temporalmente fuera y riesgo de que se puentee si genera disparos falsos"
+        }
+      },
+      {
+        "data": {
+          "id": "alt_bypass",
+          "label": "Gestión Formal de Bypass de Protecciones",
+          "type": "Alternativa",
+          "tema": "Transversal",
+          "descripcion": "Toda inhibición requiere autorización, plazo, registro visible y rehabilitación verificada.",
+          "gana": "Hace visible y temporal cualquier desactivación de una protección",
+          "sacrifica": "Burocracia que puede empujar a los operadores a evitar el registro"
+        }
+      },
+      {
+        "data": {
+          "id": "alt_moc",
+          "label": "Gestión del Cambio (MOC)",
+          "type": "Alternativa",
+          "tema": "Transversal",
+          "descripcion": "Revisión formal del efecto de cualquier modificación de equipos, rangos o procedimientos.",
+          "gana": "Evita que un cambio local rompa el balance o anule una protección",
+          "sacrifica": "Retrasa los cambios y requiere equipos multidisciplinarios"
+        }
+      },
+      {
+        "data": {
+          "id": "kpi_cierre",
+          "label": "Cierre del Balance (%)",
+          "type": "KPI",
+          "tema": "Balance de Materia",
+          "formula": "100 × (Σ Salidas + Acumulación) / Σ Entradas",
+          "interpretacion": "Lejos de 100% indica fuga, sesgo de medición o error de datos. El umbral aceptable depende del proceso y de la precisión de los instrumentos."
+        }
+      },
+      {
+        "data": {
+          "id": "h_medicion_primero",
+          "label": "Si el Balance No Cierra, Sospeche Primero de la Medición",
+          "type": "Heuristica",
+          "tema": "Balance de Materia",
+          "regla": "Antes de buscar una fuga física, verifique calibración, unidades y muestreo: es lo más barato de descartar.",
+          "limite": "No aplica cuando dos mediciones independientes coinciden: ahí la discrepancia probablemente es física."
+        }
+      },
+      {
+        "data": {
+          "id": "h_entrada_salida",
+          "label": "Entrada Sostenida sin Salida Verificada es Acumulación",
+          "type": "Heuristica",
+          "tema": "Balance de Materia",
+          "regla": "Si se alimenta materia y no se confirma una salida, el inventario crece aunque el indicador no lo muestre.",
+          "limite": "No aplica cuando llenar es el propósito (un tanque), pero entonces el nivel máximo debe estar controlado de forma independiente."
+        }
+      }
+    ],
+    "aristas": [
+      {
+        "data": {
+          "id": "x1",
+          "source": "rz_humano",
+          "target": "eh_capacitacion",
+          "label": "INCLUYE"
+        }
+      },
+      {
+        "data": {
+          "id": "x2",
+          "source": "rz_humano",
+          "target": "eh_retroalimentacion",
+          "label": "INCLUYE"
+        }
+      },
+      {
+        "data": {
+          "id": "x3",
+          "source": "rz_humano",
+          "target": "eh_procedimientos",
+          "label": "INCLUYE"
+        }
+      },
+      {
+        "data": {
+          "id": "x4",
+          "source": "rz_humano",
+          "target": "eh_fatiga",
+          "label": "INCLUYE"
+        }
+      },
+      {
+        "data": {
+          "id": "x5",
+          "source": "rz_humano",
+          "target": "eh_intencional",
+          "label": "INCLUYE"
+        }
+      },
+      {
+        "data": {
+          "id": "x6",
+          "source": "rz_humano",
+          "target": "eh_ihm",
+          "label": "INCLUYE"
+        }
+      },
+      {
+        "data": {
+          "id": "x7",
+          "source": "eh_intencional",
+          "target": "eh_int_bypass",
+          "label": "SE_SUBDIVIDE_EN"
+        }
+      },
+      {
+        "data": {
+          "id": "x8",
+          "source": "eh_intencional",
+          "target": "eh_int_registros",
+          "label": "SE_SUBDIVIDE_EN"
+        }
+      },
+      {
+        "data": {
+          "id": "x9",
+          "source": "eh_intencional",
+          "target": "eh_int_atajo",
+          "label": "SE_SUBDIVIDE_EN"
+        }
+      },
+      {
+        "data": {
+          "id": "x10",
+          "source": "rz_medicion",
+          "target": "fm_deriva",
+          "label": "INCLUYE"
+        }
+      },
+      {
+        "data": {
+          "id": "x11",
+          "source": "rz_medicion",
+          "target": "fm_rango",
+          "label": "INCLUYE"
+        }
+      },
+      {
+        "data": {
+          "id": "x12",
+          "source": "rz_medicion",
+          "target": "fm_taponamiento",
+          "label": "INCLUYE"
+        }
+      },
+      {
+        "data": {
+          "id": "x13",
+          "source": "rz_medicion",
+          "target": "fm_compensacion",
+          "label": "INCLUYE"
+        }
+      },
+      {
+        "data": {
+          "id": "x14",
+          "source": "rz_medicion",
+          "target": "fm_muestreo",
+          "label": "INCLUYE"
+        }
+      },
+      {
+        "data": {
+          "id": "x15",
+          "source": "rz_medicion",
+          "target": "fm_unidades",
+          "label": "INCLUYE"
+        }
+      },
+      {
+        "data": {
+          "id": "x16",
+          "source": "rz_equipos",
+          "target": "fe_fuga",
+          "label": "INCLUYE"
+        }
+      },
+      {
+        "data": {
+          "id": "x17",
+          "source": "rz_equipos",
+          "target": "fe_valvula",
+          "label": "INCLUYE"
+        }
+      },
+      {
+        "data": {
+          "id": "x18",
+          "source": "rz_equipos",
+          "target": "fe_ensuciamiento",
+          "label": "INCLUYE"
+        }
+      },
+      {
+        "data": {
+          "id": "x19",
+          "source": "rz_equipos",
+          "target": "fe_acumulacion",
+          "label": "INCLUYE"
+        }
+      },
+      {
+        "data": {
+          "id": "x20",
+          "source": "rz_equipos",
+          "target": "fe_arrastre",
+          "label": "INCLUYE"
+        }
+      },
+      {
+        "data": {
+          "id": "x21",
+          "source": "rz_equipos",
+          "target": "fe_proteccion",
+          "label": "INCLUYE"
+        }
+      },
+      {
+        "data": {
+          "id": "x22",
+          "source": "rz_organizacional",
+          "target": "fo_presion",
+          "label": "INCLUYE"
+        }
+      },
+      {
+        "data": {
+          "id": "x23",
+          "source": "rz_organizacional",
+          "target": "fo_moc",
+          "label": "INCLUYE"
+        }
+      },
+      {
+        "data": {
+          "id": "x24",
+          "source": "rz_organizacional",
+          "target": "fo_aprendizaje",
+          "label": "INCLUYE"
+        }
+      },
+      {
+        "data": {
+          "id": "x25",
+          "source": "rz_organizacional",
+          "target": "rz_humano",
+          "label": "CREA_CONDICIONES_PARA"
+        }
+      },
+      {
+        "data": {
+          "id": "x26",
+          "source": "rz_humano",
+          "target": "p_estacionario",
+          "label": "ROMPE_SUPUESTO_DE"
+        }
+      },
+      {
+        "data": {
+          "id": "x27",
+          "source": "fm_deriva",
+          "target": "eq_bm_comp",
+          "label": "DISTORSIONA"
+        }
+      },
+      {
+        "data": {
+          "id": "x28",
+          "source": "fm_compensacion",
+          "target": "eq_bm_comp",
+          "label": "DISTORSIONA"
+        }
+      },
+      {
+        "data": {
+          "id": "x29",
+          "source": "fm_muestreo",
+          "target": "eq_bm_comp",
+          "label": "DISTORSIONA"
+        }
+      },
+      {
+        "data": {
+          "id": "x30",
+          "source": "fm_unidades",
+          "target": "eq_bm_comp",
+          "label": "DISTORSIONA"
+        }
+      },
+      {
+        "data": {
+          "id": "x31",
+          "source": "fe_acumulacion",
+          "target": "p_estacionario",
+          "label": "VIOLA_SUPUESTO_DE"
+        }
+      },
+      {
+        "data": {
+          "id": "x32",
+          "source": "fe_acumulacion",
+          "target": "alt_purga_recirc",
+          "label": "SE_CONTROLA_CON"
+        }
+      },
+      {
+        "data": {
+          "id": "x33",
+          "source": "eqp_evaporador",
+          "target": "fe_arrastre",
+          "label": "PROPENSO_A"
+        }
+      },
+      {
+        "data": {
+          "id": "x34",
+          "source": "eqp_evaporador",
+          "target": "fe_ensuciamiento",
+          "label": "PROPENSO_A"
+        }
+      },
+      {
+        "data": {
+          "id": "x35",
+          "source": "case_evap_leche",
+          "target": "fe_arrastre",
+          "label": "MANIFIESTA"
+        }
+      },
+      {
+        "data": {
+          "id": "x36",
+          "source": "eq_bm_comp",
+          "target": "kpi_cierre",
+          "label": "SE_VERIFICA_CON"
+        }
+      },
+      {
+        "data": {
+          "id": "x37",
+          "source": "kpi_cierre",
+          "target": "h_medicion_primero",
+          "label": "ACTIVA_REGLA"
+        }
+      },
+      {
+        "data": {
+          "id": "x38",
+          "source": "h_entrada_salida",
+          "target": "p_estacionario",
+          "label": "SE_APOYA_EN"
+        }
+      },
+      {
+        "data": {
+          "id": "x39",
+          "source": "case_texascity",
+          "target": "eh_capacitacion",
+          "label": "EVIDENCIA_DE"
+        }
+      },
+      {
+        "data": {
+          "id": "x40",
+          "source": "case_texascity",
+          "target": "eh_retroalimentacion",
+          "label": "EVIDENCIA_DE"
+        }
+      },
+      {
+        "data": {
+          "id": "x41",
+          "source": "case_texascity",
+          "target": "eh_procedimientos",
+          "label": "EVIDENCIA_DE"
+        }
+      },
+      {
+        "data": {
+          "id": "x42",
+          "source": "case_texascity",
+          "target": "eh_fatiga",
+          "label": "EVIDENCIA_DE"
+        }
+      },
+      {
+        "data": {
+          "id": "x43",
+          "source": "case_texascity",
+          "target": "fm_rango",
+          "label": "EVIDENCIA_DE"
+        }
+      },
+      {
+        "data": {
+          "id": "x44",
+          "source": "case_texascity",
+          "target": "fe_proteccion",
+          "label": "EVIDENCIA_DE"
+        }
+      },
+      {
+        "data": {
+          "id": "x45",
+          "source": "case_texascity",
+          "target": "fo_presion",
+          "label": "EVIDENCIA_DE"
+        }
+      },
+      {
+        "data": {
+          "id": "x46",
+          "source": "case_texascity",
+          "target": "h_entrada_salida",
+          "label": "ILUSTRA"
+        }
+      },
+      {
+        "data": {
+          "id": "x47",
+          "source": "case_buncefield",
+          "target": "fm_rango",
+          "label": "EVIDENCIA_DE"
+        }
+      },
+      {
+        "data": {
+          "id": "x48",
+          "source": "case_buncefield",
+          "target": "fe_proteccion",
+          "label": "EVIDENCIA_DE"
+        }
+      },
+      {
+        "data": {
+          "id": "x49",
+          "source": "case_buncefield",
+          "target": "alt_sis",
+          "label": "SE_MITIGA_CON"
+        }
+      },
+      {
+        "data": {
+          "id": "x50",
+          "source": "case_piper",
+          "target": "eh_retroalimentacion",
+          "label": "EVIDENCIA_DE"
+        }
+      },
+      {
+        "data": {
+          "id": "x51",
+          "source": "case_piper",
+          "target": "eh_procedimientos",
+          "label": "EVIDENCIA_DE"
+        }
+      },
+      {
+        "data": {
+          "id": "x52",
+          "source": "case_piper",
+          "target": "alt_relevo",
+          "label": "SE_MITIGA_CON"
+        }
+      },
+      {
+        "data": {
+          "id": "x53",
+          "source": "case_bhopal",
+          "target": "fo_presion",
+          "label": "EVIDENCIA_DE"
+        }
+      },
+      {
+        "data": {
+          "id": "x54",
+          "source": "case_bhopal",
+          "target": "eh_capacitacion",
+          "label": "EVIDENCIA_DE"
+        }
+      },
+      {
+        "data": {
+          "id": "x55",
+          "source": "case_bhopal",
+          "target": "fe_proteccion",
+          "label": "EVIDENCIA_DE"
+        }
+      },
+      {
+        "data": {
+          "id": "x56",
+          "source": "case_balance_ilustrativo",
+          "target": "fm_deriva",
+          "label": "EVIDENCIA_DE"
+        }
+      },
+      {
+        "data": {
+          "id": "x57",
+          "source": "case_balance_ilustrativo",
+          "target": "fe_valvula",
+          "label": "EVIDENCIA_DE"
+        }
+      },
+      {
+        "data": {
+          "id": "x58",
+          "source": "case_balance_ilustrativo",
+          "target": "alt_conciliacion",
+          "label": "SE_MITIGA_CON"
+        }
+      },
+      {
+        "data": {
+          "id": "x59",
+          "source": "case_balance_ilustrativo",
+          "target": "h_medicion_primero",
+          "label": "ILUSTRA"
+        }
+      },
+      {
+        "data": {
+          "id": "x60",
+          "source": "case_bypass_ilustrativo",
+          "target": "eh_int_bypass",
+          "label": "EVIDENCIA_DE"
+        }
+      },
+      {
+        "data": {
+          "id": "x61",
+          "source": "case_bypass_ilustrativo",
+          "target": "alt_bypass",
+          "label": "SE_MITIGA_CON"
+        }
+      },
+      {
+        "data": {
+          "id": "x62",
+          "source": "eh_capacitacion",
+          "target": "alt_simulador",
+          "label": "SE_MITIGA_CON"
+        }
+      },
+      {
+        "data": {
+          "id": "x63",
+          "source": "eh_retroalimentacion",
+          "target": "alt_relevo",
+          "label": "SE_MITIGA_CON"
+        }
+      },
+      {
+        "data": {
+          "id": "x64",
+          "source": "eh_intencional",
+          "target": "alt_bypass",
+          "label": "SE_MITIGA_CON"
+        }
+      },
+      {
+        "data": {
+          "id": "x65",
+          "source": "fm_deriva",
+          "target": "alt_redundancia",
+          "label": "SE_MITIGA_CON"
+        }
+      },
+      {
+        "data": {
+          "id": "x66",
+          "source": "fm_rango",
+          "target": "alt_redundancia",
+          "label": "SE_MITIGA_CON"
+        }
+      },
+      {
+        "data": {
+          "id": "x67",
+          "source": "fm_taponamiento",
+          "target": "alt_redundancia",
+          "label": "SE_MITIGA_CON"
+        }
+      },
+      {
+        "data": {
+          "id": "x68",
+          "source": "fe_fuga",
+          "target": "alt_conciliacion",
+          "label": "SE_MITIGA_CON"
+        }
+      },
+      {
+        "data": {
+          "id": "x69",
+          "source": "fe_valvula",
+          "target": "alt_conciliacion",
+          "label": "SE_MITIGA_CON"
+        }
+      },
+      {
+        "data": {
+          "id": "x70",
+          "source": "fm_muestreo",
+          "target": "alt_conciliacion",
+          "label": "SE_MITIGA_CON"
+        }
+      },
+      {
+        "data": {
+          "id": "x71",
+          "source": "fe_proteccion",
+          "target": "alt_sis",
+          "label": "SE_MITIGA_CON"
+        }
+      },
+      {
+        "data": {
+          "id": "x72",
+          "source": "fo_moc",
+          "target": "alt_moc",
+          "label": "SE_MITIGA_CON"
+        }
+      }
+    ]
+  }
+}
