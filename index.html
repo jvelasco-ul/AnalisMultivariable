@@ -230,10 +230,7 @@
             <label>Filtrar por Tema:</label>
             <select id="themeFilter">
                 <option value="">Todos los temas</option>
-                <!-- Las opciones se llenarán dinámicamente o puede ponerlas fijas -->
-                <option value="1. Balance de Materia y Energia">1. Balance de Materia y Energia</option>
-                <option value="2. 1ra y 2da Ley">2. 1ra y 2da Ley de la Termodinámica</option>
-                <option value="Transversal">Transversal: Equipos, Operaciones y Sostenibilidad</option>
+                <!-- Las opciones se llenan dinámicamente con el campo "tema" de cada nodo de los módulos JSON -->
             </select>
 
             <h2><i class="fas fa-layer-group me-2"></i>Modos de Análisis</h2>
@@ -242,6 +239,7 @@
             <button class="btn-secondary-action" data-mode="risk">Riesgos y Planta</button>
             <button class="btn-secondary-action" data-mode="sustain">Sostenibilidad</button>
             <button class="btn-secondary-action" data-mode="alt">Alternativas</button>
+            <button class="btn-secondary-action" data-mode="causas">Causas Raíz y Errores</button>
 
             <h2><i class="fas fa-filter me-2"></i>Filtrar por Tipo</h2>
             <button class="btn-secondary-action" id="toggleAllFilters" style="font-size: 0.8rem; padding: 0.4rem;">
@@ -276,7 +274,7 @@
         // La página carga automáticamente todos los archivos listados en el manifiesto.
         // ==========================================================
         const MANIFEST_URL = "manifest.json";
-        const FALLBACK_DATA_FILES = ["data/semana1.json", "data/semana2.json"];
+        const FALLBACK_DATA_FILES = ["data/semana1.json", "data/semana1_errores.json", "data/semana2.json"];
 
         let cy, allNodes = [], allEdges = [], selectedNode = null, currentMode = "all";
         let availableThemes = new Set();
@@ -288,14 +286,17 @@
             OperacionUnitaria: "#16a34a", ProcesoUnitario: "#65a30d", Equipo: "#f97316",
             CasoReal: "#dc2626", Recurso: "#7c3aed", Sostenibilidad: "#059669", Alternativa: "#9333ea",
             Heuristica: "#be123c", Criticidad: "#ef4444", ModoFalla: "#b91c1c", Mantenimiento: "#ca8a04",
-            KPI: "#0369a1", Costo: "#a16207", Restriccion: "#475569", Laboratorio: "#db2777"
+            KPI: "#0369a1", Costo: "#a16207", Restriccion: "#475569", Laboratorio: "#db2777",
+            RaizProblema: "#c2410c", ErrorHumano: "#c026d3", FalloMedicion: "#6366f1",
+            FalloEquipo: "#78716c", FactorOrganizacional: "#d97706"
         };
 
         const modeTypes = {
             calc: new Set(["Principio","Ecuacion","Variable","Estado","Sistema","Equipo","OperacionUnitaria","ProcesoUnitario"]),
             risk: new Set(["CasoReal","Equipo","ModoFalla","Criticidad","Mantenimiento","KPI","Costo","Restriccion"]),
             sustain: new Set(["CasoReal","Recurso","Sostenibilidad","Alternativa","KPI","Restriccion"]),
-            alt: new Set(["Alternativa","Heuristica","Configuracion","OperacionUnitaria","ProcesoUnitario","Equipo","Sostenibilidad"])
+            alt: new Set(["Alternativa","Heuristica","Configuracion","OperacionUnitaria","ProcesoUnitario","Equipo","Sostenibilidad"]),
+            causas: new Set(["RaizProblema","ErrorHumano","FalloMedicion","FalloEquipo","FactorOrganizacional","CasoReal","Alternativa","KPI","Heuristica"])
         };
 
         const promptsByType = {
@@ -303,7 +304,13 @@
             Equipo: ["¿Qué ocurre si este equipo falla durante 8 horas?", "¿Conviene redundancia, mantenimiento predictivo o rediseño?"],
             OperacionUnitaria: ["¿Qué operación alternativa logra el mismo objetivo?", "¿Puede eliminarse, combinarse o reordenarse esta operación?"],
             Alternativa: ["¿Qué problema resuelve esta alternativa?", "¿Qué nueva falla o costo introduce?", "Compare con al menos 2 alternativas del grafo."],
-            Heuristica: ["¿Cuándo esta regla deja de ser válida?", "¿Qué caso del curso contradice esta regla?"]
+            Heuristica: ["¿Cuándo esta regla deja de ser válida?", "¿Qué caso del curso contradice esta regla?"],
+            RaizProblema: ["¿Qué subtipos de esta raíz aparecen en un caso que conozca?", "¿Cómo se refuerzan entre sí los errores humanos, de medición y de equipos?"],
+            ErrorHumano: ["¿Fue un error de conocimiento, de reglas, un descuido o una violación?", "¿Qué barrera habría detectado este error antes de afectar el balance?", "¿Cómo medir qué porcentaje de los incidentes de una planta corresponde a este subtipo?"],
+            FalloMedicion: ["¿Cómo se detectaría este error comparando el balance con una segunda medición?", "¿Qué decisión equivocada tomaría un operador que confía en esta lectura?"],
+            FalloEquipo: ["¿Esta falla aparece en el diagrama de flujo o es una corriente oculta?", "¿Qué indicador del balance la delataría primero?"],
+            FactorOrganizacional: ["¿Qué decisión de gestión permitió que existieran las condiciones del error?", "¿Qué casi-accidentes previos pudieron haber advertido el problema?"],
+            KPI: ["¿Qué umbral sería aceptable para este proceso y por qué?", "¿Qué hace que este indicador salga de rango: medición, fuga o error de cálculo?"]
         };
 
         function esc(v) { return String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
@@ -371,10 +378,11 @@
         function mergeModules(modules) {
             const seenNodeIds = new Set();
             const seenEdgeIds = new Set();
+            // Primera pasada: todos los nodos de todos los módulos, para que una arista
+            // de un módulo pueda apuntar a un nodo definido en otro (p. ej. semana1_errores -> semana1).
             for (const mod of modules) {
                 const semana = mod.semana || "";
                 const nodos = (mod.elementos && mod.elementos.nodos) || [];
-                const aristas = (mod.elementos && mod.elementos.aristas) || [];
                 for (const n of nodos) {
                     if (!n.data || !n.data.id || seenNodeIds.has(n.data.id)) continue;
                     seenNodeIds.add(n.data.id);
@@ -383,6 +391,10 @@
                     if (n.data.tema) availableThemes.add(n.data.tema);
                     if (n.data.semana) availableWeeks.add(n.data.semana);
                 }
+            }
+            // Segunda pasada: aristas
+            for (const mod of modules) {
+                const aristas = (mod.elementos && mod.elementos.aristas) || [];
                 for (const e of aristas) {
                     if (!e.data || !e.data.id || seenEdgeIds.has(e.data.id)) continue;
                     if (!seenNodeIds.has(e.data.source) || !seenNodeIds.has(e.data.target)) {
@@ -438,6 +450,7 @@
                     { selector: "node", style: { "background-color": ele => colorForType(ele.data("type")), "label": "data(label)", "shape": "round-rectangle", "width": 60, "height": 44, "padding": "8px", "border-width": 2, "border-color": "#ffffff", "color": "#fff", "font-size": 9, "font-weight": 600, "text-wrap": "wrap", "text-max-width": 110, "text-valign": "center", "text-halign": "center" } },
                     { selector: 'node[type = "CasoReal"]', style: { "shape": "diamond", "width": 75, "height": 65 } },
                     { selector: 'node[type = "Heuristica"]', style: { "shape": "hexagon", "width": 68, "height": 56 } },
+                    { selector: 'node[type = "RaizProblema"]', style: { "shape": "octagon", "width": 95, "height": 80, "font-size": 11, "border-width": 3 } },
                     { selector: "edge", style: { "width": 1.2, "line-color": "rgba(255,255,255,0.3)", "target-arrow-color": "rgba(255,255,255,0.3)", "target-arrow-shape": "triangle", "curve-style": "bezier", "label": "data(label)", "font-size": 7, "text-rotation": "autorotate", "color": "#cbd5e1", "text-background-color": "#1a1a2e", "text-background-opacity": 0.8, "text-background-padding": 2 } },
                     { selector: ".hidden", style: { "display": "none" } },
                     { selector: ".faded", style: { "opacity": 0.1, "text-opacity": 0 } },
@@ -530,7 +543,7 @@
         function showDetails(node) {
             const d = node.data();
             const props = Object.entries(d).filter(([k]) => !["id","label","type","imagen","video","pdf","enlace","enlace_texto","descripcion_visual","tema"].includes(k))
-                .map(([k, v]) => `<div class="prop"><b>${esc(k)}:</b> ${esc(Array.isArray(v) ? v.join(", ") : v)}</div>`).join("");
+                .map(([k, v]) => `<div class="prop"><b>${esc(k.replace(/_/g, " "))}:</b> ${esc(Array.isArray(v) ? v.join(", ") : v)}</div>`).join("");
 
             const connections = node.connectedEdges().map(e => {
                 const isSource = e.source().id() === node.id();
