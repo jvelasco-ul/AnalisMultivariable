@@ -3,6 +3,7 @@
   "docente": "Juan Velasco Colan",
   "archivos_datos": [
     "data/semana1.json",
+    "data/semana1_errores.json",
     "data/semana2.json"
   ]
 }
