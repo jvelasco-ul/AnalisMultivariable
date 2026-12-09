@@ -819,7 +819,22 @@
                     if (visibleIds.has(e.source().id()) && visibleIds.has(e.target().id())) e.removeClass("hidden");
                 });
             });
-            cy.fit(cy.elements().not(".hidden").not(".hidden-manual"), 60);
+
+            // Reacomoda y centra únicamente los nodos y aristas visibles en pantalla
+            const visibleElements = cy.elements().not(".hidden").not(".hidden-manual");
+            if (visibleElements.length > 0) {
+                visibleElements.layout({
+                    name: "cose",
+                    animate: true,
+                    animationDuration: 350,
+                    fit: true,
+                    padding: 50,
+                    nodeRepulsion: 700000,
+                    idealEdgeLength: 120,
+                    gravity: 0.25,
+                    numIter: 600
+                }).run();
+            }
         }
 
         function showDetails(node) {
