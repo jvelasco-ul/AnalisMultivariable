@@ -820,20 +820,23 @@
                 });
             });
 
-            // Reacomoda y centra únicamente los nodos y aristas visibles en pantalla
             const visibleElements = cy.elements().not(".hidden").not(".hidden-manual");
             if (visibleElements.length > 0) {
-                visibleElements.layout({
+                cy.stop(); // Detiene cualquier animación previa en curso
+                const layout = visibleElements.layout({
                     name: "cose",
-                    animate: true,
-                    animationDuration: 350,
-                    fit: true,
-                    padding: 50,
-                    nodeRepulsion: 700000,
-                    idealEdgeLength: 120,
-                    gravity: 0.25,
-                    numIter: 600
-                }).run();
+                    animate: false,       // Calcula las posiciones finales sin movimiento intermedio
+                    randomize: true,      // Agrupa los nodos dispersos en un bloque compacto
+                    fit: false,           // Evita doble encuadre
+                    nodeRepulsion: 450000,
+                    idealEdgeLength: 100,
+                    gravity: 0.4,         // Mantiene el grafo cohesionado en el centro
+                    numIter: 800
+                });
+                layout.on("layoutstop", () => {
+                    cy.fit(visibleElements, 50); // Centra y ajusta el zoom una sola vez al terminar
+                });
+                layout.run();
             }
         }
 
