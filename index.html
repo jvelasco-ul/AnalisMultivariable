@@ -79,7 +79,7 @@
             overflow-y: auto;
             display: flex;
             flex-direction: column;
-            gap: 1rem;
+            gap: 0.8rem;
         }
 
         #detailsPanel {
@@ -97,25 +97,60 @@
             font-family: 'Orbitron', sans-serif;
             color: var(--secondary-color);
             font-size: 0.95rem;
-            margin-bottom: 0.8rem;
+            margin-bottom: 0.5rem;
             text-transform: uppercase;
             letter-spacing: 1px;
         }
 
         label { font-size: 0.85rem; color: #cbd5e1; font-weight: 600; }
 
-        input[type="text"], select {
+        select {
             width: 100%;
             padding: 0.6rem;
             border: 1px solid rgba(255, 255, 255, 0.2);
             border-radius: 8px;
-            background: rgba(0, 0, 0, 0.3);
+            background: rgba(0, 0, 0, 0.45);
             color: #fff;
             font-size: 0.9rem;
-            margin-bottom: 1rem;
+            margin-bottom: 0.5rem;
+            cursor: pointer;
         }
 
-        input[type="text"]:focus, select:focus { outline: none; border-color: var(--secondary-color); }
+        select:focus { outline: none; border-color: var(--secondary-color); }
+
+        .btn-mode {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            color: #e2e8f0;
+            font-weight: 600;
+            padding: 0.55rem 0.9rem;
+            border-radius: 8px;
+            font-size: 0.84rem;
+            transition: all 0.2s;
+            width: 100%;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-mode:hover { background: rgba(255, 255, 255, 0.18); color: #fff; }
+        .btn-mode.active {
+            background: linear-gradient(135deg, var(--secondary-color), #ff9933);
+            border-color: transparent;
+            color: #fff;
+            font-weight: 700;
+            box-shadow: 0 4px 12px rgba(255, 102, 0, 0.35);
+        }
+
+        .mode-group-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: #94a3b8;
+            margin-top: 0.3rem;
+            margin-bottom: -0.2rem;
+            font-weight: 700;
+        }
 
         .btn-action {
             background: linear-gradient(135deg, var(--secondary-color), #ff9933);
@@ -166,21 +201,13 @@
         .prop { font-size: 0.85rem; margin: 8px 0; line-height: 1.4; color: #cbd5e1; }
         .prop b { color: #fff; }
 
-        .recurso-visual a {
-            display: block;
-            text-decoration: none;
-            cursor: zoom-in;
-        }
+        .recurso-visual a { display: block; text-decoration: none; cursor: zoom-in; }
         .recurso-visual img {
             width: 100%; height: auto; display: block;
             max-height: 250px; object-fit: contain; background: #0f172a;
             transition: transform 0.2s ease, opacity 0.2s ease;
         }
-        .recurso-visual a:hover img {
-            opacity: 0.9;
-            transform: scale(1.02);
-        }
-        
+        .recurso-visual a:hover img { opacity: 0.9; transform: scale(1.02); }
         .recurso-visual iframe { width: 100%; height: 200px; border: none; display: block; }
         .recurso-visual .recurso-caption {
             padding: 8px 10px; font-size: 0.8rem; color: #94a3b8;
@@ -210,15 +237,7 @@
             #cy { height: 60vh; }
             #detailsPanel { display: block; border-left: none; border-top: 1px solid rgba(255,255,255,0.1); }
         }
-        .hidden-node-item {
-            display: flex; align-items: center; justify-content: space-between;
-            font-size: 0.8rem; padding: 6px 8px; border-radius: 6px;
-            background: rgba(255, 102, 0, 0.1); border: 1px solid rgba(255, 102, 0, 0.3);
-            margin-bottom: 4px; cursor: pointer; transition: all 0.2s;
-        }
-        .hidden-node-item:hover { background: rgba(255, 102, 0, 0.25); transform: translateX(3px); }
 
-        /* ===== Panel izquierdo: tipos + lista de nodos agrupada (visibles / ocultos) ===== */
         #nodeList { max-height: none; overflow-y: visible; }
         .type-group { margin-bottom: 0.7rem; }
         .type-group-header {
@@ -263,31 +282,45 @@
 
     <div id="app">
         <aside>
-            <h2><i class="fas fa-search me-2"></i>Exploración</h2>
-            <input id="search" type="text" placeholder="Buscar nodo (ej: secado, cianuro)..." />
-
-            <label>Filtrar por Tema:</label>
-            <select id="themeFilter">
-                <option value="">Todos los temas</option>
-                <!-- Las opciones se llenan dinámicamente con el campo "tema" de cada nodo de los módulos JSON -->
+            <h2><i class="fas fa-calendar-alt me-2"></i>Semana / Módulo</h2>
+            <select id="weekFilter">
+                <option value="">Ver todos</option>
             </select>
 
-            <h2><i class="fas fa-layer-group me-2"></i>Modos de Análisis</h2>
-            <button class="btn-action" data-mode="all">Mostrar Todo</button>
-            <button class="btn-secondary-action" data-mode="calc">Ruta de Cálculo</button>
-            <button class="btn-secondary-action" data-mode="risk">Riesgos y Planta</button>
-            <button class="btn-secondary-action" data-mode="sustain">Sostenibilidad</button>
-            <button class="btn-secondary-action" data-mode="alt">Alternativas</button>
-            <button class="btn-secondary-action" data-mode="causas">Causas Raíz y Errores</button>
+            <h2 style="margin-top: 0.5rem;"><i class="fas fa-layer-group me-2"></i>Modos de Análisis</h2>
+            <button class="btn-mode active" data-mode="all">
+                <i class="fas fa-project-diagram"></i> Mostrar Todo
+            </button>
 
-            <h2><i class="fas fa-filter me-2"></i>Tipos de Nodo</h2>
+            <div class="mode-group-label">1. Fundamentos</div>
+            <button class="btn-mode" data-mode="calc">
+                <i class="fas fa-calculator"></i> Ruta de Cálculo
+            </button>
+
+            <div class="mode-group-label">2. Diagnóstico</div>
+            <button class="btn-mode" data-mode="risk">
+                <i class="fas fa-exclamation-triangle"></i> Riesgos y Planta
+            </button>
+            <button class="btn-mode" data-mode="causas">
+                <i class="fas fa-search-plus"></i> Causas Raíz y Errores
+            </button>
+
+            <div class="mode-group-label">3. Mejora y Diseño</div>
+            <button class="btn-mode" data-mode="alt">
+                <i class="fas fa-code-branch"></i> Alternativas
+            </button>
+            <button class="btn-mode" data-mode="sustain">
+                <i class="fas fa-leaf"></i> Sostenibilidad
+            </button>
+
+            <h2 style="margin-top: 0.8rem;"><i class="fas fa-filter me-2"></i>Tipos de Nodo</h2>
             <button class="btn-secondary-action" id="toggleAllFilters" style="font-size: 0.8rem; padding: 0.4rem;">
                 <i class="fas fa-check-square me-1"></i> Marcar / Desmarcar Todos
             </button>
             <div id="typeFilters" class="filters" style="max-height: 170px;"></div>
 
-            <h2 style="margin-top: 1.2rem;"><i class="fas fa-list me-2"></i>Nodos</h2>
-            <div style="display:flex; gap:6px; margin-bottom:8px;">
+            <h2 style="margin-top: 0.8rem;"><i class="fas fa-list me-2"></i>Nodos</h2>
+            <div style="display:flex; gap:6px; margin-bottom:4px;">
                 <button class="btn-secondary-action" id="restoreAllNodes" style="font-size: 0.75rem; padding: 0.35rem; margin-bottom: 0; flex:1;">
                     <i class="fas fa-undo me-1"></i> Mostrar Todos
                 </button>
@@ -295,12 +328,12 @@
                     <i class="fas fa-compress-alt me-1"></i> Plegar Todo
                 </button>
             </div>
-            <div style="font-size: 0.72rem; color:#94a3b8; margin-bottom:6px;">
-                <span style="color:#fff; font-weight:700;">Resaltado</span> = visible en pantalla &nbsp;·&nbsp; <span style="color:#8b95a7; font-style:italic;">Tenue</span> = oculto
+            <div style="font-size: 0.72rem; color:#94a3b8; margin-bottom:4px;">
+                <span style="color:#fff; font-weight:700;">Resaltado</span> = visible &nbsp;·&nbsp; <span style="color:#8b95a7; font-style:italic;">Tenue</span> = oculto
             </div>
             <div id="nodeList"></div>
 
-            <h2 style="margin-top: 1.5rem;"><i class="fas fa-info-circle me-2"></i>Leyenda</h2>
+            <h2 style="margin-top: 1rem;"><i class="fas fa-info-circle me-2"></i>Leyenda</h2>
             <div id="legend" class="legend"></div>
         </aside>
 
@@ -319,18 +352,10 @@
     </div>
 
     <script>
-        // ==========================================================
-        // CONFIGURACIÓN DE MÓDULOS (semanas)
-        // Para AGREGAR una nueva semana:
-        //   1) Crea data/semana3.json con la misma estructura del JSON
-        //   2) Agrega "data/semana3.json" al array "archivos_datos" de manifest.json
-        // La página carga automáticamente todos los archivos listados en el manifiesto.
-        // ==========================================================
         const MANIFEST_URL = "manifest.json";
         const FALLBACK_DATA_FILES = ["data/semana1.json", "data/semana1_errores.json", "data/semana2.json"];
 
         let cy, allNodes = [], allEdges = [], selectedNode = null, currentMode = "all";
-        let availableThemes = new Set();
         let availableWeeks = new Set();
 
         const typeColors = {
@@ -393,12 +418,7 @@
             if (d.enlace) parts.push(`<a class="recurso-link" href="${esc(d.enlace)}" target="_blank">🔗 ${esc(d.enlace_texto || "Enlace")}</a>`);
             return parts.join("");
         }
-        
-        // ==========================================================
-        // CARGA DINÁMICA DE MÓDULOS (semanas) desde data/*.json
-        // Cada archivo JSON tiene la estructura:
-        // { "semana": "Semana 1", "tema": "...", "elementos": { "nodos": [...], "aristas": [...] } }
-        // ==========================================================
+
         async function fetchJson(url) {
             const res = await fetch(url, { cache: "no-store" });
             if (!res.ok) throw new Error(`HTTP ${res.status} al cargar ${url}`);
@@ -431,8 +451,6 @@
         function mergeModules(modules) {
             const seenNodeIds = new Set();
             const seenEdgeIds = new Set();
-            // Primera pasada: todos los nodos de todos los módulos, para que una arista
-            // de un módulo pueda apuntar a un nodo definido en otro (p. ej. semana1_errores -> semana1).
             for (const mod of modules) {
                 const semana = mod.semana || "";
                 const nodos = (mod.elementos && mod.elementos.nodos) || [];
@@ -441,11 +459,9 @@
                     seenNodeIds.add(n.data.id);
                     if (semana && !n.data.semana) n.data.semana = semana;
                     allNodes.push(n);
-                    if (n.data.tema) availableThemes.add(n.data.tema);
                     if (n.data.semana) availableWeeks.add(n.data.semana);
                 }
             }
-            // Segunda pasada: aristas
             for (const mod of modules) {
                 const aristas = (mod.elementos && mod.elementos.aristas) || [];
                 for (const e of aristas) {
@@ -479,14 +495,13 @@
                 return;
             }
 
-            const themeSelect = document.getElementById("themeFilter");
-            availableThemes.forEach(theme => {
-                if (!themeSelect.querySelector(`option[value="${CSS.escape(theme)}"]`)) {
-                    const opt = document.createElement("option");
-                    opt.value = theme;
-                    opt.textContent = theme;
-                    themeSelect.appendChild(opt);
-                }
+            // Llenar el selector de semanas dinámicamente
+            const weekSelect = document.getElementById("weekFilter");
+            [...availableWeeks].sort().forEach(week => {
+                const opt = document.createElement("option");
+                opt.value = week;
+                opt.textContent = week;
+                weekSelect.appendChild(opt);
             });
 
             if (typeof cytoscape === "undefined") {
@@ -506,8 +521,7 @@
                     { selector: 'node[type = "RaizProblema"]', style: { "shape": "octagon", "width": 95, "height": 80, "font-size": 11, "border-width": 3 } },
                     { selector: "edge", style: { "width": 1.2, "line-color": "rgba(255,255,255,0.3)", "target-arrow-color": "rgba(255,255,255,0.3)", "target-arrow-shape": "triangle", "curve-style": "bezier", "label": "data(label)", "font-size": 7, "text-rotation": "autorotate", "color": "#cbd5e1", "text-background-color": "#1a1a2e", "text-background-opacity": 0.8, "text-background-padding": 2 } },
                     { selector: ".hidden", style: { "display": "none" } },
-                    { selector: ".hidden-manual", style: { "display": "none" } }, // <-- AGREGA ESTA LÍNEA
-                    { selector: ".faded", style: { "opacity": 0.1, "text-opacity": 0 } },
+                    { selector: ".hidden-manual", style: { "display": "none" } },
                     { selector: ".faded", style: { "opacity": 0.1, "text-opacity": 0 } },
                     { selector: ".selectedNode", style: { "border-width": 4, "border-color": "#ff6600" } }
                 ],
@@ -518,8 +532,8 @@
             buildLegend();
             bindEvents();
             applyFilters();
+            refreshNodeList();
 
-            // Ocultar el spinner solo cuando el grafo está listo
             document.getElementById("loading").style.display = "none";
         }
 
@@ -533,16 +547,13 @@
                     ${esc(type)}
                 </label>
             `).join("");
-            container.querySelectorAll("input").forEach(chk => chk.addEventListener("change", applyFilters));
+            container.querySelectorAll("input").forEach(chk => chk.addEventListener("change", () => {
+                applyFilters();
+                refreshNodeList();
+            }));
             buildNodeList();
         }
 
-        // ==========================================================
-        // LISTA DE NODOS AGRUPADA POR TIPO (panel izquierdo)
-        // Muestra los nodos correspondientes a los tipos marcados,
-        // resaltados si son visibles en pantalla y tenues si están
-        // ocultos. Los grupos de tipo desmarcados quedan plegados.
-        // ==========================================================
         let collapsedGroups = new Set();
 
         function buildNodeList() {
@@ -607,14 +618,12 @@
 
         function refreshNodeList() {
             if (!cy) return;
-            const q = (document.getElementById("search").value || "").trim().toLowerCase();
-            const theme = document.getElementById("themeFilter").value;
+            const selectedWeek = document.getElementById("weekFilter").value;
             const activeTypes = new Set([...document.querySelectorAll("#typeFilters input:checked")].map(x => x.value));
 
             document.querySelectorAll("#nodeList .type-group").forEach(group => {
                 const type = group.dataset.type;
                 const typeActive = activeTypes.has(type);
-                // Los grupos cuyo tipo NO esta seleccionado quedan plegados (fuera de la vista)
                 group.classList.toggle("collapsed", !typeActive || collapsedGroups.has(type));
                 const caret = group.querySelector(".type-caret i");
                 if (caret) caret.className = `fas ${group.classList.contains("collapsed") ? "fa-caret-right" : "fa-caret-down"}`;
@@ -625,17 +634,20 @@
                 group.querySelectorAll(".node-item").forEach(item => {
                     const node = cy.getElementById(item.dataset.id);
                     if (!node || node.length === 0) return;
-                    tot++;
-                    const onScreen = isNodeOnScreen(node);
-                    if (onScreen) vis++;
+
+                    const weekMatch = !selectedWeek || node.data("semana") === selectedWeek;
+                    item.style.display = weekMatch ? "" : "none";
+
+                    if (weekMatch) {
+                        tot++;
+                        if (isNodeOnScreen(node)) vis++;
+                    }
                     setNodeItemState(item, node);
-                    // Filtro de busqueda / tema dentro de la lista del panel
-                    let match = true;
-                    if (q) match = JSON.stringify(node.data()).toLowerCase().includes(q);
-                    if (match && theme) match = node.data("tema") === theme || node.data("tema") === "Transversal";
-                    item.style.display = match ? "" : "none";
                     item.classList.toggle("selected", selectedNode && selectedNode.id() === node.id());
                 });
+
+                // Ocultar el grupo completo si no tiene nodos en la semana seleccionada
+                group.style.display = tot > 0 ? "" : "none";
                 const countEl = group.querySelector(".type-count");
                 if (countEl) countEl.textContent = `${vis}/${tot}`;
             });
@@ -648,14 +660,7 @@
             `).join("");
         }
 
-                // === VARIABLES DE CONTROL DE VISIBILIDAD ===
         let manuallyHiddenNodes = new Set();
-
-        function updateHiddenNodesList() {
-            // La lista de nodos ocultos ahora forma parte del panel "Nodos" agrupado por tipo.
-            refreshNodeList();
-        }
-            
 
         function toggleNodeVisibility(node) {
             if (!node || node.length === 0) return;
@@ -669,9 +674,8 @@
                 manuallyHiddenNodes.add(id);
             }
             
-            updateHiddenNodesList();
+            refreshNodeList();
             
-            // Si el nodo queda oculto, limpiamos la selección para evitar inconsistencias visuales
             if (manuallyHiddenNodes.has(id)) {
                 cy.elements().removeClass("selectedNode");
                 selectedNode = null;
@@ -680,7 +684,7 @@
                         <i class="fas fa-eye-slash fa-2x" style="color:#ff9933; margin-bottom:0.8rem;"></i>
                         <p style="margin:0; font-size:0.95rem; font-weight:600; color:#fff;">Nodo oculto visualmente</p>
                         <p style="margin:0.8rem 0 0 0; font-size:0.85rem; color:#cbd5e1; line-height:1.4;">
-                            Para verlo de nuevo, haz clic en su nombre en la lista <b>"Nodos Ocultos"</b> del panel izquierdo.
+                            Para verlo de nuevo, haz clic en el ícono del ojo en la lista <b>"Nodos"</b> del panel izquierdo.
                         </p>
                     </div>
                 `;
@@ -692,20 +696,29 @@
         }
 
         function bindEvents() {
-            function onFilterChanged() { applyFilters(); refreshNodeList(); }
-            document.getElementById("search").addEventListener("input", onFilterChanged);
-            document.getElementById("themeFilter").addEventListener("change", onFilterChanged);
-            document.querySelectorAll("button[data-mode]").forEach(btn => {
-                btn.addEventListener("click", () => { currentMode = btn.dataset.mode; applyFilters(); });
+            document.getElementById("weekFilter").addEventListener("change", () => {
+                applyFilters();
+                refreshNodeList();
             });
+
+            document.querySelectorAll("button[data-mode]").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    document.querySelectorAll("button[data-mode]").forEach(b => b.classList.remove("active"));
+                    btn.classList.add("active");
+                    currentMode = btn.dataset.mode;
+                    applyFilters();
+                    refreshNodeList();
+                });
+            });
+
             document.getElementById("toggleAllFilters").addEventListener("click", () => {
                 const checkboxes = document.querySelectorAll("#typeFilters input");
                 const allChecked = Array.from(checkboxes).every(c => c.checked);
                 checkboxes.forEach(c => c.checked = !allChecked);
                 applyFilters();
+                refreshNodeList();
             });
 
-            // Botón Plegar / Desplegar todos los grupos de tipo
             document.getElementById("collapseAllGroups").addEventListener("click", () => {
                 const types = [...document.querySelectorAll("#nodeList .type-group")].map(g => g.dataset.type);
                 const allCollapsed = types.every(t => collapsedGroups.has(t));
@@ -714,7 +727,6 @@
                 refreshNodeList();
             });
 
-            // Clic normal para seleccionar
             cy.on("tap", "node", evt => {
                 selectedNode = evt.target;
                 cy.nodes().removeClass("selectedNode");
@@ -723,25 +735,21 @@
                 refreshNodeList();
             });
 
-            // Clic derecho (o mantener presionado en móvil) para ocultar/mostrar rápidamente
             cy.on("cxttap", "node", evt => {
                 toggleNodeVisibility(evt.target);
             });
 
-            // Delegación de eventos para la lista agrupada de nodos (panel izquierdo)
             document.getElementById("nodeList").addEventListener("click", (e) => {
                 const group = e.target.closest(".type-group");
                 if (!group) return;
                 const type = group.dataset.type;
 
-                // Casilla del tipo: marca/desmarca el filtro de tipo correspondiente
                 if (e.target.classList.contains("group-check")) {
                     const chk = [...document.querySelectorAll("#typeFilters input")].find(c => c.value === type);
-                    if (chk) { chk.checked = e.target.checked; applyFilters(); }
+                    if (chk) { chk.checked = e.target.checked; applyFilters(); refreshNodeList(); }
                     return;
                 }
 
-                // Cabecera del grupo: plegar / desplegar
                 if (e.target.closest(".type-group-header")) {
                     if (collapsedGroups.has(type)) collapsedGroups.delete(type);
                     else collapsedGroups.add(type);
@@ -749,20 +757,17 @@
                     return;
                 }
 
-                // Elemento de nodo
                 const item = e.target.closest(".node-item");
                 if (!item) return;
                 const id = item.dataset.id;
                 const node = cy.getElementById(id);
                 if (!node || node.length === 0) return;
 
-                // Icono de ojo: ocultar / mostrar manualmente el nodo
                 if (e.target.closest(".btn-eye") || e.target.closest(".btn-eye-off")) {
                     toggleNodeVisibility(node);
                     return;
                 }
 
-                // Clic en el nombre: seleccionar, mostrar detalle y enfocar en pantalla
                 selectedNode = node;
                 cy.nodes().removeClass("selectedNode");
                 node.addClass("selectedNode");
@@ -773,49 +778,38 @@
                 refreshNodeList();
             });
 
-            // Botón Restaurar Todos
             document.getElementById("restoreAllNodes").addEventListener("click", () => {
                 cy.elements().removeClass("hidden-manual");
                 manuallyHiddenNodes.clear();
-                updateHiddenNodesList();
+                refreshNodeList();
                 if (selectedNode) showDetails(selectedNode);
             });
 
-            // Controles de Zoom (Teclado y Mouse) - De la solicitud anterior
             document.addEventListener("keydown", (e) => {
                 if (!cy) return;
                 if (e.key === "+" || e.key === "=") cy.zoom(cy.zoom() * 1.3);
                 else if (e.key === "-" || e.key === "_") cy.zoom(cy.zoom() * 0.7);
-                else if (e.key === "0") cy.fit(cy.elements().not(".hidden-manual"), 50);
+                else if (e.key === "0") cy.fit(cy.elements().not(".hidden").not(".hidden-manual"), 50);
             });
             cy.on("dblclick", "node", (evt) => {
                 cy.animate({ zoom: 1.5, center: { eles: evt.target } }, { duration: 300 });
             });
             cy.on("dblclick", (evt) => {
-                if (evt.target === cy) cy.fit(cy.elements().not(".hidden-manual"), 50);
+                if (evt.target === cy) cy.fit(cy.elements().not(".hidden").not(".hidden-manual"), 50);
             });
         }
         
         function applyFilters() {
             if (!cy) return;
-            const q = document.getElementById("search").value.trim().toLowerCase();
-            const theme = document.getElementById("themeFilter").value;
+            const selectedWeek = document.getElementById("weekFilter").value;
             const activeTypes = new Set([...document.querySelectorAll("#typeFilters input:checked")].map(x => x.value));
 
-            function baseOK(n) {
+            const visibleNodes = cy.nodes().filter(n => {
                 const typeOk = activeTypes.has(n.data("type"));
-                const themeOk = !theme || n.data("tema") === theme || n.data("tema") === "Transversal";
+                const weekOk = !selectedWeek || n.data("semana") === selectedWeek;
                 const modeOk = currentMode === "all" || modeTypes[currentMode]?.has(n.data("type"));
-                return typeOk && themeOk && modeOk;
-            }
-
-            let visibleNodes;
-            if (q) {
-                const seeds = cy.nodes().filter(n => baseOK(n) && JSON.stringify(n.data()).toLowerCase().includes(q));
-                visibleNodes = seeds.union(seeds.neighborhood().nodes()).filter(baseOK);
-            } else {
-                visibleNodes = cy.nodes().filter(baseOK);
-            }
+                return typeOk && weekOk && modeOk;
+            });
 
             const visibleIds = new Set(visibleNodes.map(n => n.id()));
             cy.batch(() => {
@@ -825,13 +819,13 @@
                     if (visibleIds.has(e.source().id()) && visibleIds.has(e.target().id())) e.removeClass("hidden");
                 });
             });
-            cy.fit(cy.elements().not(".hidden"), 60);
+            cy.fit(cy.elements().not(".hidden").not(".hidden-manual"), 60);
         }
 
         function showDetails(node) {
             const d = node.data();
             const isHidden = manuallyHiddenNodes.has(d.id);
-            const toggleBtn = `<button id="btnToggleNodeVisibility" class="btn-action" style="background: ${isHidden ? 'var(--accent-green)' : 'var(--accent-purple)'}; margin-bottom: 1rem; width:100%;">
+            const toggleBtn = `<button onclick="toggleNodeVisibility(cy.getElementById('${esc(d.id)}'))" class="btn-action" style="background: ${isHidden ? 'var(--accent-green)' : 'var(--accent-purple)'}; margin-bottom: 1rem; width:100%;">
                 <i class="fas ${isHidden ? 'fa-eye' : 'fa-eye-slash'} me-2"></i>${isHidden ? 'Mostrar este nodo' : 'Ocultar este nodo'}
             </button>`;
             const props = Object.entries(d).filter(([k]) => !["id","label","type","imagen","video","pdf","enlace","enlace_texto","descripcion_visual","tema"].includes(k))
@@ -861,7 +855,6 @@
             `;
         }
 
-        // INICIAR EL GRAFO AL CARGAR LA PÁGINA
         window.addEventListener("DOMContentLoaded", () => {
             initGraph().catch(err => {
                 console.error(err);
