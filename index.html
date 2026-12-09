@@ -217,6 +217,38 @@
             margin-bottom: 4px; cursor: pointer; transition: all 0.2s;
         }
         .hidden-node-item:hover { background: rgba(255, 102, 0, 0.25); transform: translateX(3px); }
+
+        /* ===== Panel izquierdo: tipos + lista de nodos agrupada (visibles / ocultos) ===== */
+        #nodeList { max-height: none; overflow-y: visible; }
+        .type-group { margin-bottom: 0.7rem; }
+        .type-group-header {
+            display: flex; align-items: center; gap: 8px;
+            font-size: 0.85rem; font-weight: 700; color: #e2e8f0;
+            padding: 4px; border-radius: 4px; cursor: pointer; user-select: none;
+        }
+        .type-group-header:hover { background: rgba(255, 255, 255, 0.05); }
+        .type-group-header input[type="checkbox"] { accent-color: var(--secondary-color); transform: scale(1.1); cursor: pointer; }
+        .type-count { margin-left: auto; font-size: 0.7rem; color: #94a3b8; font-weight: 400; white-space: nowrap; }
+        .type-caret { color: #94a3b8; font-size: 0.7rem; width: 10px; text-align: center; }
+        .type-nodes { padding-left: 24px; }
+        .type-group.collapsed .type-nodes { display: none; }
+        .node-item {
+            display: flex; align-items: center; gap: 6px;
+            font-size: 0.8rem; padding: 3px 6px; border-radius: 4px;
+            cursor: pointer; transition: background 0.2s;
+        }
+        .node-item:hover { background: rgba(255, 255, 255, 0.07); }
+        .node-item.selected { background: rgba(255, 102, 0, 0.22); border: 1px solid rgba(255, 102, 0, 0.45); }
+        .node-item-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; }
+        .node-visible .node-item-label { color: #fff; font-weight: 700; text-shadow: 0 0 8px rgba(0, 102, 204, 0.55); }
+        .node-hidden .node-item-label { color: #8b95a7; font-style: italic; font-weight: 400; opacity: 0.8; }
+        .node-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+        .node-actions i { font-size: 0.75rem; color: #94a3b8; }
+        .node-visible .fa-circle-dot { color: #66b3ff; }
+        .node-hidden .fa-eye-slash { color: #ff9933; }
+        .node-btn { cursor: pointer; padding: 2px; }
+        .btn-eye:hover .fa-eye-slash { color: #ffcc99; }
+        .btn-eye-off:hover .fa-circle-dot { color: #3385ff; }
     </style>
 </head>
 <body>
@@ -248,22 +280,28 @@
             <button class="btn-secondary-action" data-mode="alt">Alternativas</button>
             <button class="btn-secondary-action" data-mode="causas">Causas Raíz y Errores</button>
 
-            <h2><i class="fas fa-filter me-2"></i>Filtrar por Tipo</h2>
+            <h2><i class="fas fa-filter me-2"></i>Tipos de Nodo</h2>
             <button class="btn-secondary-action" id="toggleAllFilters" style="font-size: 0.8rem; padding: 0.4rem;">
                 <i class="fas fa-check-square me-1"></i> Marcar / Desmarcar Todos
             </button>
-            <div id="typeFilters" class="filters"></div>
+            <div id="typeFilters" class="filters" style="max-height: 170px;"></div>
 
-            <h2><i class="fas fa-info-circle me-2"></i>Leyenda</h2>
-            <div id="legend" class="legend"></div>
-            
-            <h2 style="margin-top: 1.5rem;"><i class="fas fa-eye-slash me-2"></i>Nodos Ocultos</h2>
-            <button class="btn-secondary-action" id="restoreAllNodes" style="font-size: 0.8rem; padding: 0.4rem; margin-bottom: 8px;">
-                <i class="fas fa-undo me-1"></i> Restaurar Todos
-            </button>
-            <div id="hiddenNodesList" class="filters" style="max-height: 180px; padding: 8px;">
-                <em style="color:#94a3b8; font-size:0.8rem;">No hay nodos ocultos</em>
+            <h2 style="margin-top: 1.2rem;"><i class="fas fa-list me-2"></i>Nodos</h2>
+            <div style="display:flex; gap:6px; margin-bottom:8px;">
+                <button class="btn-secondary-action" id="restoreAllNodes" style="font-size: 0.75rem; padding: 0.35rem; margin-bottom: 0; flex:1;">
+                    <i class="fas fa-undo me-1"></i> Mostrar Todos
+                </button>
+                <button class="btn-secondary-action" id="collapseAllGroups" style="font-size: 0.75rem; padding: 0.35rem; margin-bottom: 0; flex:1;">
+                    <i class="fas fa-compress-alt me-1"></i> Plegar Todo
+                </button>
             </div>
+            <div style="font-size: 0.72rem; color:#94a3b8; margin-bottom:6px;">
+                <span style="color:#fff; font-weight:700;">Resaltado</span> = visible en pantalla &nbsp;·&nbsp; <span style="color:#8b95a7; font-style:italic;">Tenue</span> = oculto
+            </div>
+            <div id="nodeList"></div>
+
+            <h2 style="margin-top: 1.5rem;"><i class="fas fa-info-circle me-2"></i>Leyenda</h2>
+            <div id="legend" class="legend"></div>
         </aside>
 
         <main id="cy">
@@ -496,6 +534,111 @@
                 </label>
             `).join("");
             container.querySelectorAll("input").forEach(chk => chk.addEventListener("change", applyFilters));
+            buildNodeList();
+        }
+
+        // ==========================================================
+        // LISTA DE NODOS AGRUPADA POR TIPO (panel izquierdo)
+        // Muestra los nodos correspondientes a los tipos marcados,
+        // resaltados si son visibles en pantalla y tenues si están
+        // ocultos. Los grupos de tipo desmarcados quedan plegados.
+        // ==========================================================
+        let collapsedGroups = new Set();
+
+        function buildNodeList() {
+            const container = document.getElementById("nodeList");
+            if (!container || !cy) return;
+            const byType = {};
+            cy.nodes().forEach(n => {
+                const t = n.data("type") || "Sin tipo";
+                (byType[t] = byType[t] || []).push(n);
+            });
+            Object.values(byType).forEach(nodes =>
+                nodes.sort((a, b) => String(a.data("label")).localeCompare(String(b.data("label")))));
+            container.innerHTML = Object.keys(byType).sort().map(type => `
+                <div class="type-group${collapsedGroups.has(type) ? " collapsed" : ""}" data-type="${esc(type)}">
+                    <div class="type-group-header">
+                        <input type="checkbox" class="group-check" ${isTypeChecked(type) ? "checked" : ""} title="Incluir / excluir este tipo" />
+                        <span class="dot" style="background:${colorForType(type)}"></span>
+                        <span class="type-caret"><i class="fas ${collapsedGroups.has(type) ? "fa-caret-right" : "fa-caret-down"}"></i></span>
+                        <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${esc(type)}</span>
+                        <span class="type-count"></span>
+                    </div>
+                    <div class="type-nodes">
+                        ${byType[type].map(n => nodeItemHTML(n)).join("")}
+                    </div>
+                </div>`).join("");
+            refreshNodeList();
+        }
+
+        function nodeItemHTML(n) {
+            const d = n.data();
+            return `
+                <div class="node-item" data-id="${esc(d.id)}">
+                    <span class="node-item-label" title="${esc(d.label || d.id)}">${esc(d.label || d.id)}</span>
+                    <span class="node-actions">
+                        <i class="fas fa-circle-dot state-visible" title="Visible en pantalla"></i>
+                        <i class="fas fa-eye-slash state-hidden" title="Oculto" style="display:none;"></i>
+                        <i class="fas fa-eye-slash node-btn btn-eye" title="Ocultar este nodo"></i>
+                        <i class="fas fa-eye node-btn btn-eye-off" title="Mostrar este nodo" style="display:none;"></i>
+                    </span>
+                </div>`;
+        }
+
+        function isTypeChecked(type) {
+            const chk = [...document.querySelectorAll("#typeFilters input")].find(c => c.value === type);
+            return !!chk && chk.checked;
+        }
+
+        function isNodeOnScreen(node) {
+            return !node.hasClass("hidden") && !node.hasClass("hidden-manual");
+        }
+
+        function setNodeItemState(item, node) {
+            const onScreen = isNodeOnScreen(node);
+            item.classList.toggle("node-visible", onScreen);
+            item.classList.toggle("node-hidden", !onScreen);
+            item.querySelector(".state-visible").style.display = onScreen ? "" : "none";
+            item.querySelector(".state-hidden").style.display = onScreen ? "none" : "";
+            const eye = item.querySelector(".btn-eye"), eyeOff = item.querySelector(".btn-eye-off");
+            if (eye) eye.style.display = onScreen ? "" : "none";
+            if (eyeOff) eyeOff.style.display = onScreen ? "none" : "";
+        }
+
+        function refreshNodeList() {
+            if (!cy) return;
+            const q = (document.getElementById("search").value || "").trim().toLowerCase();
+            const theme = document.getElementById("themeFilter").value;
+            const activeTypes = new Set([...document.querySelectorAll("#typeFilters input:checked")].map(x => x.value));
+
+            document.querySelectorAll("#nodeList .type-group").forEach(group => {
+                const type = group.dataset.type;
+                const typeActive = activeTypes.has(type);
+                // Los grupos cuyo tipo NO esta seleccionado quedan plegados (fuera de la vista)
+                group.classList.toggle("collapsed", !typeActive || collapsedGroups.has(type));
+                const caret = group.querySelector(".type-caret i");
+                if (caret) caret.className = `fas ${group.classList.contains("collapsed") ? "fa-caret-right" : "fa-caret-down"}`;
+                const chk = group.querySelector(".group-check");
+                if (chk) chk.checked = typeActive;
+
+                let vis = 0, tot = 0;
+                group.querySelectorAll(".node-item").forEach(item => {
+                    const node = cy.getElementById(item.dataset.id);
+                    if (!node || node.length === 0) return;
+                    tot++;
+                    const onScreen = isNodeOnScreen(node);
+                    if (onScreen) vis++;
+                    setNodeItemState(item, node);
+                    // Filtro de busqueda / tema dentro de la lista del panel
+                    let match = true;
+                    if (q) match = JSON.stringify(node.data()).toLowerCase().includes(q);
+                    if (match && theme) match = node.data("tema") === theme || node.data("tema") === "Transversal";
+                    item.style.display = match ? "" : "none";
+                    item.classList.toggle("selected", selectedNode && selectedNode.id() === node.id());
+                });
+                const countEl = group.querySelector(".type-count");
+                if (countEl) countEl.textContent = `${vis}/${tot}`;
+            });
         }
 
         function buildLegend() {
@@ -509,28 +652,10 @@
         let manuallyHiddenNodes = new Set();
 
         function updateHiddenNodesList() {
-            const container = document.getElementById("hiddenNodesList");
-            if (!container) return;
-            
-            if (manuallyHiddenNodes.size === 0) {
-                container.innerHTML = '<em style="color:#94a3b8; font-size:0.8rem; text-align:center; display:block; padding:10px;">No hay nodos ocultos</em>';
-                return;
-            }
-            
-            let html = '';
-            manuallyHiddenNodes.forEach(id => {
-                const node = cy.getElementById(id);
-                // Protección: si el nodo no se encuentra, usa el ID como etiqueta
-                const label = (node && node.length > 0) ? (node.data("label") || id) : id;
-                html += `<div class="hidden-node-item" data-id="${esc(id)}" title="Clic para restaurar">
-                    <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width: 180px;">
-                        <i class="fas fa-eye-slash me-1" style="color:#ff9933;"></i> ${esc(label)}
-                    </span>
-                    <i class="fas fa-plus-circle" style="color:#00cc66; font-size: 1.1rem;" title="Restaurar"></i>
-                </div>`;
-            });
-            container.innerHTML = html;
+            // La lista de nodos ocultos ahora forma parte del panel "Nodos" agrupado por tipo.
+            refreshNodeList();
         }
+            
 
         function toggleNodeVisibility(node) {
             if (!node || node.length === 0) return;
@@ -567,8 +692,9 @@
         }
 
         function bindEvents() {
-            document.getElementById("search").addEventListener("input", applyFilters);
-            document.getElementById("themeFilter").addEventListener("change", applyFilters);
+            function onFilterChanged() { applyFilters(); refreshNodeList(); }
+            document.getElementById("search").addEventListener("input", onFilterChanged);
+            document.getElementById("themeFilter").addEventListener("change", onFilterChanged);
             document.querySelectorAll("button[data-mode]").forEach(btn => {
                 btn.addEventListener("click", () => { currentMode = btn.dataset.mode; applyFilters(); });
             });
@@ -579,12 +705,22 @@
                 applyFilters();
             });
 
+            // Botón Plegar / Desplegar todos los grupos de tipo
+            document.getElementById("collapseAllGroups").addEventListener("click", () => {
+                const types = [...document.querySelectorAll("#nodeList .type-group")].map(g => g.dataset.type);
+                const allCollapsed = types.every(t => collapsedGroups.has(t));
+                if (allCollapsed) collapsedGroups.clear();
+                else types.forEach(t => collapsedGroups.add(t));
+                refreshNodeList();
+            });
+
             // Clic normal para seleccionar
             cy.on("tap", "node", evt => {
                 selectedNode = evt.target;
                 cy.nodes().removeClass("selectedNode");
                 selectedNode.addClass("selectedNode");
                 showDetails(selectedNode);
+                refreshNodeList();
             });
 
             // Clic derecho (o mantener presionado en móvil) para ocultar/mostrar rápidamente
@@ -592,35 +728,49 @@
                 toggleNodeVisibility(evt.target);
             });
 
-            // Delegación de eventos para el panel de detalles (Botón Ocultar/Mostrar)
-            document.getElementById("detailsPanel").addEventListener("click", (e) => {
-                if (e.target.closest("#btnToggleNodeVisibility") && selectedNode) {
-                    toggleNodeVisibility(selectedNode);
-                }
-            });
+            // Delegación de eventos para la lista agrupada de nodos (panel izquierdo)
+            document.getElementById("nodeList").addEventListener("click", (e) => {
+                const group = e.target.closest(".type-group");
+                if (!group) return;
+                const type = group.dataset.type;
 
-            // Delegación de eventos para la lista de nodos ocultos (Restaurar individual)
-            document.getElementById("hiddenNodesList").addEventListener("click", (e) => {
-                const item = e.target.closest(".hidden-node-item");
-                if (item) {
-                    const id = item.dataset.id;
-                    const node = cy.getElementById(id);
-                    if (node && node.length > 0) {
-                        node.removeClass("hidden-manual");
-                        manuallyHiddenNodes.delete(id);
-                        updateHiddenNodesList();
-                        
-                        // Animación suave para enfocar el nodo restaurado
-                        cy.animate({
-                            zoom: 1.3,
-                            center: { eles: node }
-                        }, { duration: 400 });
-                        
-                        selectedNode = node;
-                        node.addClass("selectedNode");
-                        showDetails(node);
-                    }
+                // Casilla del tipo: marca/desmarca el filtro de tipo correspondiente
+                if (e.target.classList.contains("group-check")) {
+                    const chk = [...document.querySelectorAll("#typeFilters input")].find(c => c.value === type);
+                    if (chk) { chk.checked = e.target.checked; applyFilters(); }
+                    return;
                 }
+
+                // Cabecera del grupo: plegar / desplegar
+                if (e.target.closest(".type-group-header")) {
+                    if (collapsedGroups.has(type)) collapsedGroups.delete(type);
+                    else collapsedGroups.add(type);
+                    refreshNodeList();
+                    return;
+                }
+
+                // Elemento de nodo
+                const item = e.target.closest(".node-item");
+                if (!item) return;
+                const id = item.dataset.id;
+                const node = cy.getElementById(id);
+                if (!node || node.length === 0) return;
+
+                // Icono de ojo: ocultar / mostrar manualmente el nodo
+                if (e.target.closest(".btn-eye") || e.target.closest(".btn-eye-off")) {
+                    toggleNodeVisibility(node);
+                    return;
+                }
+
+                // Clic en el nombre: seleccionar, mostrar detalle y enfocar en pantalla
+                selectedNode = node;
+                cy.nodes().removeClass("selectedNode");
+                node.addClass("selectedNode");
+                showDetails(node);
+                if (!manuallyHiddenNodes.has(id)) {
+                    cy.animate({ zoom: Math.max(cy.zoom(), 1.2), center: { eles: node } }, { duration: 400 });
+                }
+                refreshNodeList();
             });
 
             // Botón Restaurar Todos
