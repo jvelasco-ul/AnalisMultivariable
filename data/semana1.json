@@ -1,23 +1,50 @@
 {
   "semana": "Semana 1",
-  "tema": "1. Balance de Materiales en Procesos Industriales",
+  "tema": "1. Introducción a los Procesos Industriales, Balances y Sostenibilidad",
   "elementos": {
     "nodos": [
       {
         "data": {
           "id": "s1_tema_bm",
-          "label": "Balance de Materiales",
+          "label": "Balance de Materiales y Energía",
           "type": "Tema",
           "tema": "Balance de Materia"
         }
       },
       {
         "data": {
-          "id": "p_estacionario",
-          "label": "Régimen Estacionario",
+          "id": "p_conservacion_masa",
+          "label": "Conservación de la Materia (Lavoisier)",
           "type": "Principio",
           "tema": "Balance de Materia",
-          "descripcion": "En procesos continuos estables, la acumulación es cero: Entrada = Salida."
+          "descripcion": "La materia no se crea ni se destruye, solo se transforma. Ecuación maestra: Acumulación = Entrada - Salida + Generación - Consumo."
+        }
+      },
+      {
+        "data": {
+          "id": "p_estacionario",
+          "label": "Régimen Estacionario vs Transitorio",
+          "type": "Principio",
+          "tema": "Balance de Materia",
+          "descripcion": "En estado estable (continuo) la acumulación es cero: Entrada = Salida. En estado transitorio (arranque, parada o batch) existe acumulación ≠ 0."
+        }
+      },
+      {
+        "data": {
+          "id": "p_conservacion_energia",
+          "label": "Conservación de la Energía (1ra Ley)",
+          "type": "Principio",
+          "tema": "Balance de Energía",
+          "descripcion": "La energía se almacena (U, Ep, Ek) o transita (Q, W), pero no se destruye: ΔU = Q - W."
+        }
+      },
+      {
+        "data": {
+          "id": "eq_bm_general",
+          "label": "Ecuación Maestra de Balance",
+          "type": "Ecuacion",
+          "tema": "Balance de Materia",
+          "formula": "Acumulación = Entrada - Salida + Generación - Consumo"
         }
       },
       {
@@ -26,8 +53,53 @@
           "label": "Balance por Componente",
           "type": "Ecuacion",
           "tema": "Balance de Materia",
-          "formula": "F * x_F = P * x_P + W * x_W",
+          "formula": "F · x_F = P · x_P + W · x_W",
           "imagen": "./recursos/diagramas/balance_componente.png"
+        }
+      },
+      {
+        "data": {
+          "id": "eq_be_sensible",
+          "label": "Balance de Calor Sensible",
+          "type": "Ecuacion",
+          "tema": "Balance de Energía",
+          "formula": "ΔH = Q = m · Cp · ΔT"
+        }
+      },
+      {
+        "data": {
+          "id": "sys_abierto_cerrado",
+          "label": "Sistemas: Abierto, Cerrado y Aislado",
+          "type": "Sistema",
+          "tema": "Balance de Materia",
+          "descripcion": "Abierto intercambia masa y energía; cerrado solo energía; aislado no intercambia ni masa ni energía."
+        }
+      },
+      {
+        "data": {
+          "id": "cfg_recirculacion",
+          "label": "Configuración: Recirculación y Derivación",
+          "type": "Configuracion",
+          "tema": "Operaciones Unitarias",
+          "descripcion": "Serie (secuencia fija), Paralelo (aumenta capacidad), Recirculación con purga (retorna flujo evitando acumulación de inertes) y Derivación (bypass para control)."
+        }
+      },
+      {
+        "data": {
+          "id": "ou_secado_mezclado",
+          "label": "Operaciones Unitarias (Cambios Físicos)",
+          "type": "OperacionUnitaria",
+          "tema": "Operaciones Unitarias",
+          "descripcion": "Sin reacción química: filtración, secado de mineral (80% a 95% sólidos), destilación, molienda, mezclado y flotación."
+        }
+      },
+      {
+        "data": {
+          "id": "pu_reaccion",
+          "label": "Procesos Unitarios (Cambios Químicos)",
+          "type": "ProcesoUnitario",
+          "tema": "Procesos Unitarios",
+          "descripcion": "Con reacción química (Generación/Consumo ≠ 0): combustión, fermentación, fundición, refinación electrolítica y síntesis de amoníaco."
         }
       },
       {
@@ -36,8 +108,26 @@
           "label": "Evaporador de Triple Efecto",
           "type": "Equipo",
           "tema": "Operaciones Unitarias",
-          "variable_critica": "Presión de vacío y nivel de espuma",
+          "variable_critica": "Presión de vacío, temperatura y nivel de espuma",
           "imagen": "./recursos/equipos/evaporador_efecto.png"
+        }
+      },
+      {
+        "data": {
+          "id": "eqp_tanque_pulmon",
+          "label": "Tanque de Almacenamiento / Pulmón",
+          "type": "Equipo",
+          "tema": "Operaciones Unitarias",
+          "variable_critica": "Nivel de líquido y tasa de acumulación (Entrada - Salida)"
+        }
+      },
+      {
+        "data": {
+          "id": "eqp_intercambiador",
+          "label": "Intercambiador de Calor (Contraflujo)",
+          "type": "Equipo",
+          "tema": "Balance de Energía",
+          "variable_critica": "Diferencia de temperatura (ΔT) y ensuciamiento (fouling)"
         }
       },
       {
@@ -50,6 +140,75 @@
           "problema": "Arrastre de 12% de sólidos totales en la corriente de vapor condensado",
           "impacto_economico": "S/ 450,000 / año",
           "imagen": "./recursos/casos/evaporador_lacteo.png"
+        }
+      },
+      {
+        "data": {
+          "id": "case_cianuro_junin",
+          "label": "Fuga de Cianuro en Mina (Pariahuanca-Junín, 2026)",
+          "type": "CasoReal",
+          "tema": "Balance de Materia",
+          "industria": "Minería Aurífera",
+          "problema": "En una planta de 50,000 ton/día, 200 toneladas de cianuro no fueron recuperadas por falta de cierre de balance y terminaron en el río.",
+          "impacto_economico": "S/ 7,000,000 + 2 millones de truchas muertas y conflictos sociales"
+        }
+      },
+      {
+        "data": {
+          "id": "case_palta_lalibertad",
+          "label": "Sobrecosto Energético en Palta (La Libertad, 2025)",
+          "type": "CasoReal",
+          "tema": "Balance de Energía",
+          "industria": "Agroindustria (Congelado)",
+          "problema": "Planta de 38 ton/h operaba sin balance de energía consumiendo 40% más energía de la necesaria.",
+          "impacto_economico": "US$ 300,000 / año y huella de carbono 3 veces superior al límite permitido"
+        }
+      },
+      {
+        "data": {
+          "id": "case_cobre_arequipa",
+          "label": "Recirculación Hídrica en Mina (Arequipa, 2023-2025)",
+          "type": "CasoReal",
+          "tema": "Sostenibilidad",
+          "industria": "Minería de Cobre",
+          "problema": "Consumo de 50,000 m³/día de agua (solo 40% recirculada) en zona de sequía con restricciones gubernamentales y altos costos de bombeo.",
+          "impacto_economico": "Ahorro de US$ 3.2 millones/año al elevar recirculación al 90% (45,000 m³/día)"
+        }
+      },
+      {
+        "data": {
+          "id": "sust_producir_sin_destruir",
+          "label": "Sostenibilidad Industrial: Producir sin Destruir",
+          "type": "Sostenibilidad",
+          "tema": "Sostenibilidad",
+          "descripcion": "Equilibrio económico, ambiental y social aplicando balances para reducir pérdidas de masa, desperdicio energético y generación de residuos."
+        }
+      },
+      {
+        "data": {
+          "id": "sust_jerarquia_residuos",
+          "label": "Jerarquía de Sostenibilidad en Balances",
+          "type": "Sostenibilidad",
+          "tema": "Sostenibilidad",
+          "descripcion": "Orden de prioridad: 1. Prevenir (evitar residuos) → 2. Reducir (minimizar) → 3. Reutilizar/Reciclar (cerrar ciclos) → 4. Tratar → 5. Disponer."
+        }
+      },
+      {
+        "data": {
+          "id": "rec_agua_energia",
+          "label": "Recursos Críticos: Agua Fresca y Energía Térmica",
+          "type": "Recurso",
+          "tema": "Sostenibilidad",
+          "descripcion": "Insumos cuya extracción y consumo determinan la huella hídrica, huella de carbono y rentabilidad operacional de la planta."
+        }
+      },
+      {
+        "data": {
+          "id": "rest_ambiental_sequia",
+          "label": "Restricciones Ambientales y Sequía Regional",
+          "type": "Restriccion",
+          "tema": "Sostenibilidad",
+          "descripcion": "Límites máximos permisibles de vertimientos tóxicos, cuotas de extracción hídrica y topes de emisiones de carbono."
         }
       },
       {
@@ -70,8 +229,8 @@
           "label": "Lazo de Recirculación con Purga",
           "type": "Alternativa",
           "tema": "Transversal",
-          "descripcion": "Reutilizar corrientes intermedias purgando una fracción para evitar acumulación de inertes.",
-          "gana": "Reduce consumo de materia prima fresca hasta en 35%",
+          "descripcion": "Reutilizar corrientes intermedias (reactivos, cianuro o agua) purgando una fracción para evitar acumulación de inertes.",
+          "gana": "Reduce consumo de materia prima fresca hasta en 35% y evita vertimientos tóxicos",
           "sacrifica": "Exige calcular el punto exacto de purga para no saturar el sistema",
           "imagen": "./recursos/alternativas/recirculacion_purga.png"
         }
@@ -79,81 +238,70 @@
       {
         "data": {
           "id": "alt_recirc_agua",
-          "label": "Recirculación de Agua / Condensados",
+          "label": "Cierre de Ciclos Hídricos y Condensados",
           "type": "Alternativa",
           "tema": "Transversal",
-          "descripcion": "Cerrar ciclos hídricos reutilizando condensados limpios en servicios auxiliares o limpieza.",
-          "gana": "Menor huella hídrica y ahorro en tratamiento de agua fresca",
-          "sacrifica": "Requiere monitoreo continuo de conductividad y pureza",
+          "descripcion": "Cerrar ciclos hídricos reutilizando condensados limpios y aguas de proceso (hasta 90% de recirculación).",
+          "gana": "Reduce huella hídrica hasta en 85% y ahorra millones en bombeo y tratamiento",
+          "sacrifica": "Requiere monitoreo continuo de conductividad, pureza y balance por etapa",
           "imagen": "./recursos/alternativas/recirc_agua.png"
+        }
+      },
+      {
+        "data": {
+          "id": "alt_integracion_termica",
+          "label": "Integración Térmica y Recuperación de Calor",
+          "type": "Alternativa",
+          "tema": "Transversal",
+          "descripcion": "Uso de intercambiadores en contraflujo y aislamiento térmico para aprovechar corrientes calientes residuales.",
+          "gana": "Reduce hasta en 40% el exceso de consumo energético y baja la huella de carbono",
+          "sacrifica": "Requiere inversión inicial (CAPEX) y mantenimiento preventivo contra fouling"
         }
       }
     ],
     "aristas": [
-      {
-        "data": {
-          "id": "e1",
-          "source": "s1_tema_bm",
-          "target": "p_estacionario",
-          "label": "INTRODUCE"
-        }
-      },
-      {
-        "data": {
-          "id": "e2",
-          "source": "p_estacionario",
-          "target": "eq_bm_comp",
-          "label": "USA_ECUACION"
-        }
-      },
-      {
-        "data": {
-          "id": "e3",
-          "source": "case_evap_leche",
-          "target": "eq_bm_comp",
-          "label": "EVIDENCIA_FALTA_DE"
-        }
-      },
-      {
-        "data": {
-          "id": "e4",
-          "source": "case_evap_leche",
-          "target": "alt_demister",
-          "label": "SE_RESUELVE_CON"
-        }
-      },
-      {
-        "data": {
-          "id": "e5",
-          "source": "eq_bm_comp",
-          "target": "alt_purga_recirc",
-          "label": "PERMITE_CALCULAR"
-        }
-      },
-      {
-        "data": {
-          "id": "e6",
-          "source": "eqp_evaporador",
-          "target": "case_evap_leche",
-          "label": "PRESENTA_FALLA"
-        }
-      },
-      {
-        "data": {
-          "id": "e7",
-          "source": "case_evap_leche",
-          "target": "alt_recirc_agua",
-          "label": "SE_RESUELVE_CON"
-        }
-      },
-      {
-        "data": {
-          "id": "e8",
-          "source": "eqp_evaporador",
-          "target": "alt_purga_recirc",
-          "label": "OPTIMIZA_CON"
-        }
-      }
+      { "data": { "id": "e1", "source": "s1_tema_bm", "target": "p_conservacion_masa", "label": "SE_BASA_EN" } },
+      { "data": { "id": "e2", "source": "s1_tema_bm", "target": "p_estacionario", "label": "INTRODUCE" } },
+      { "data": { "id": "e3", "source": "s1_tema_bm", "target": "p_conservacion_energia", "label": "SE_BASA_EN" } },
+      { "data": { "id": "e4", "source": "p_conservacion_masa", "target": "eq_bm_general", "label": "SE_FORMULA_COMO" } },
+      { "data": { "id": "e5", "source": "p_estacionario", "target": "eq_bm_comp", "label": "SIMPLIFICA_A" } },
+      { "data": { "id": "e6", "source": "p_conservacion_energia", "target": "eq_be_sensible", "label": "USA_ECUACION" } },
+      { "data": { "id": "e7", "source": "sys_abierto_cerrado", "target": "eq_bm_general", "label": "DELIMITA_FRONTERA_DE" } },
+      { "data": { "id": "e8", "source": "eq_bm_general", "target": "pu_reaccion", "label": "INCLUYE_GEN_CONS_EN" } },
+      { "data": { "id": "e9", "source": "eq_bm_comp", "target": "ou_secado_mezclado", "label": "RESUELVE" } },
+      { "data": { "id": "e10", "source": "ou_secado_mezclado", "target": "eqp_evaporador", "label": "USA_EQUIPO" } },
+      { "data": { "id": "e11", "source": "p_estacionario", "target": "eqp_tanque_pulmon", "label": "EVALUA_ACUMULACION_EN" } },
+      { "data": { "id": "e12", "source": "eq_be_sensible", "target": "eqp_intercambiador", "label": "DIMENSIONA" } },
+      { "data": { "id": "e13", "source": "cfg_recirculacion", "target": "alt_purga_recirc", "label": "FUNDAMENTA" } },
+
+      { "data": { "id": "e14", "source": "eqp_evaporador", "target": "case_evap_leche", "label": "PRESENTA_FALLA" } },
+      { "data": { "id": "e15", "source": "case_evap_leche", "target": "eq_bm_comp", "label": "EVIDENCIA_FALTA_DE" } },
+      { "data": { "id": "e16", "source": "case_evap_leche", "target": "alt_demister", "label": "SE_RESUELVE_CON" } },
+      { "data": { "id": "e17", "source": "case_evap_leche", "target": "alt_recirc_agua", "label": "SE_RESUELVE_CON" } },
+
+      { "data": { "id": "e18", "source": "case_cianuro_junin", "target": "eq_bm_comp", "label": "EVIDENCIA_FALTA_DE" } },
+      { "data": { "id": "e19", "source": "case_cianuro_junin", "target": "alt_purga_recirc", "label": "SE_RESUELVE_CON" } },
+      { "data": { "id": "e20", "source": "case_cianuro_junin", "target": "sust_producir_sin_destruir", "label": "IMPACTA_NEGATIVAMENTE" } },
+      { "data": { "id": "e21", "source": "case_cianuro_junin", "target": "rest_ambiental_sequia", "label": "VIOLA" } },
+
+      { "data": { "id": "e22", "source": "case_palta_lalibertad", "target": "eq_be_sensible", "label": "EVIDENCIA_FALTA_DE" } },
+      { "data": { "id": "e23", "source": "case_palta_lalibertad", "target": "eqp_intercambiador", "label": "SE_CORRIGE_CON" } },
+      { "data": { "id": "e24", "source": "case_palta_lalibertad", "target": "alt_integracion_termica", "label": "SE_RESUELVE_CON" } },
+      { "data": { "id": "e25", "source": "case_palta_lalibertad", "target": "rec_agua_energia", "label": "DESPERDICIA" } },
+
+      { "data": { "id": "e26", "source": "case_cobre_arequipa", "target": "eq_bm_general", "label": "APLICO_EXITOSAMENTE" } },
+      { "data": { "id": "e27", "source": "case_cobre_arequipa", "target": "alt_recirc_agua", "label": "IMPLEMENTO" } },
+      { "data": { "id": "e28", "source": "case_cobre_arequipa", "target": "rest_ambiental_sequia", "label": "SUPERA_RESTRICCION" } },
+      { "data": { "id": "e29", "source": "case_cobre_arequipa", "target": "sust_producir_sin_destruir", "label": "DEMUESTRA" } },
+
+      { "data": { "id": "e30", "source": "sust_producir_sin_destruir", "target": "sust_jerarquia_residuos", "label": "SE_OPERACIONALIZA_CON" } },
+      { "data": { "id": "e31", "source": "sust_jerarquia_residuos", "target": "alt_recirc_agua", "label": "PRIORIZA_RECICLAJE_EN" } },
+      { "data": { "id": "e32", "source": "sust_jerarquia_residuos", "target": "alt_purga_recirc", "label": "PRIORIZA_REDUCCION_EN" } },
+      { "data": { "id": "e33", "source": "sust_jerarquia_residuos", "target": "alt_integracion_termica", "label": "PRIORIZA_EFICIENCIA_EN" } },
+      { "data": { "id": "e34", "source": "rec_agua_energia", "target": "alt_recirc_agua", "label": "SE_CONSERVA_CON" } },
+      { "data": { "id": "e35", "source": "rec_agua_energia", "target": "alt_integracion_termica", "label": "SE_CONSERVA_CON" } },
+      { "data": { "id": "e36", "source": "eq_bm_comp", "target": "alt_purga_recirc", "label": "PERMITE_CALCULAR" } },
+      { "data": { "id": "e37", "source": "eqp_evaporador", "target": "alt_purga_recirc", "label": "OPTIMIZA_CON" } }
     ]
   }
 }
