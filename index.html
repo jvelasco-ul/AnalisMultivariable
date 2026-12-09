@@ -70,20 +70,28 @@
             height: calc(100vh - 75px);
             display: grid;
             grid-template-columns: 300px 1fr 340px;
+            grid-template-rows: minmax(0, 1fr);
             overflow: hidden;
         }
-        
+
         aside {
             background: var(--card-bg);
             backdrop-filter: blur(12px);
             border-right: 1px solid rgba(255, 255, 255, 0.1);
             padding: 1.2rem;
+            height: 100%;
+            min-height: 0;
             overflow-y: auto;
+            overflow-x: hidden;
             display: flex;
             flex-direction: column;
             gap: 0.8rem;
         }
 
+        aside > * {
+            flex-shrink: 0;
+        }
+        
         #detailsPanel {
             border-right: none;
             border-left: 1px solid rgba(255, 255, 255, 0.1);
