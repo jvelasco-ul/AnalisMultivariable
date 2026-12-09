@@ -190,7 +190,7 @@
         "data": {
           "id": "e2_10",
           "source": "s2_tema",
-          "target": "p_materia",
+          "target": "p_estacionario",
           "label": "RELACIONADO_CON"
         }
       },
