@@ -66,11 +66,13 @@
 
         #app {
             flex: 1;
+            min-height: 0;
+            height: calc(100vh - 75px);
             display: grid;
             grid-template-columns: 300px 1fr 340px;
             overflow: hidden;
         }
-
+        
         aside {
             background: var(--card-bg);
             backdrop-filter: blur(12px);
@@ -834,6 +836,7 @@
                     numIter: 800
                 });
                 layout.on("layoutstop", () => {
+                    cy.resize();
                     cy.fit(visibleElements, 50); // Centra y ajusta el zoom una sola vez al terminar
                 });
                 layout.run();
