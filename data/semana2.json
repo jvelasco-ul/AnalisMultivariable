@@ -1,61 +1,128 @@
 {
   "semana": "Semana 2",
-  "tema": "2. 1ra y 2da Ley de la Termodinámica",
+  "tema": "2. Análisis de la Primera y Segunda Ley de la Termodinámica",
   "elementos": {
     "nodos": [
       {
         "data": {
           "id": "s2_tema",
-          "label": "Semana 2: Energía",
+          "label": "Semana 2: 1ra y 2da Ley de la Termodinámica",
           "type": "Tema",
-          "tema": "2. 1ra y 2da Ley"
+          "tema": "Balance de Energía"
         }
       },
       {
         "data": {
           "id": "p_energia",
-          "label": "Primera Ley (Conservación)",
+          "label": "Primera Ley (Contabilidad de Energía)",
           "type": "Principio",
-          "tema": "2. 1ra y 2da Ley",
-          "descripcion": "La energía no se crea ni se destruye, solo se transforma: ΔU = Q - W."
+          "tema": "Balance de Energía",
+          "descripcion": "La energía no se crea ni se destruye, solo se transforma (ΔU = Q - W). Cuantifica cuánta energía entra, sale y se almacena, pero no distingue su calidad."
         }
       },
       {
         "data": {
           "id": "p_segunda_ley",
-          "label": "Segunda Ley (Irreversibilidad)",
+          "label": "Segunda Ley (Degradación e Irreversibilidad)",
           "type": "Principio",
-          "tema": "2. 1ra y 2da Ley",
-          "descripcion": "Toda transferencia de calor tiene pérdidas por entropía; la calidad de la energía se degrada."
+          "tema": "Balance de Energía",
+          "descripcion": "La energía fluye espontáneamente de lo caliente a lo frío y se degrada en calidad. En todo proceso real S_gen > 0 por fricción, turbulencia y transferencia de calor finita."
         }
       },
       {
         "data": {
-          "id": "eq_energia",
-          "label": "Balance de Energía Abierto",
-          "type": "Ecuacion",
-          "tema": "2. 1ra y 2da Ley",
-          "formula": "Q - W = Σ(m_sal · H_sal) - Σ(m_ent · H_ent)",
-          "imagen": "./recursos/diagramas/balance_energia.png"
+          "id": "v_energia_potencia",
+          "label": "Energía (Tanque) vs. Potencia (Grifo)",
+          "type": "Variable",
+          "tema": "Balance de Energía",
+          "unidad": "kJ / kWh vs. kW (kJ/s)",
+          "descripcion": "Energía (E, U, H) es cantidad acumulada; Potencia (Q̇, Ẇ) es rapidez de transferencia (E = Potencia × tiempo; 1 kWh = 3,600 kJ)."
         }
       },
       {
         "data": {
           "id": "v_entalpia",
-          "label": "Entalpía (H)",
+          "label": "Entalpía (H = U + PV)",
           "type": "Variable",
-          "tema": "2. 1ra y 2da Ley",
+          "tema": "Balance de Energía",
           "unidad": "kJ/kg",
-          "descripcion": "Energía total de una corriente fluida (energía interna + trabajo de flujo)."
+          "descripcion": "Energía total de un fluido en movimiento: energía interna (u) + trabajo de flujo (Pv). Regla de oro: si hay flujo de masa (sistema abierto), se usa entalpía."
+        }
+      },
+      {
+        "data": {
+          "id": "v_entropia",
+          "label": "Entropía (S) y Generación (S_gen)",
+          "type": "Variable",
+          "tema": "Balance de Energía",
+          "unidad": "kJ/kg·K",
+          "descripcion": "Mide el grado de irreversibilidad o 'impuesto' de la naturaleza: S_gen = 0 en proceso ideal (isentrópico, línea vertical en T-s); S_gen > 0 en proceso real."
+        }
+      },
+      {
+        "data": {
+          "id": "est_fases_termo",
+          "label": "Estados de Fase (LSE, L+V, VSC, Punto Crítico)",
+          "type": "Estado",
+          "tema": "Balance de Energía",
+          "descripcion": "Navegación en campana T-v / T-s: Líquido Subenfriado (T < T_sat, Tabla A7), Mezcla Saturada con calidad x (Tablas A4/A5) y Vapor Sobrecalentado (T > T_sat, Tabla A6)."
+        }
+      },
+      {
+        "data": {
+          "id": "eq_energia",
+          "label": "Balance de Energía en Sistema Abierto",
+          "type": "Ecuacion",
+          "tema": "Balance de Energía",
+          "formula": "Q̇ - Ẇ = Σ ṁ_sal (h + v²/2 + gz)_sal - Σ ṁ_ent (h + v²/2 + gz)_ent",
+          "imagen": "./recursos/diagramas/balance_energia.png"
+        }
+      },
+      {
+        "data": {
+          "id": "eq_calor_sensible_latente",
+          "label": "Calor Sensible vs. Calor Latente",
+          "type": "Ecuacion",
+          "tema": "Balance de Energía",
+          "formula": "Sensible: Q = m · c · ΔT  |  Latente (cambio de fase a T cte): Q = m · L"
+        }
+      },
+      {
+        "data": {
+          "id": "eq_estrangulamiento",
+          "label": "Proceso Isoentálpico (Válvula)",
+          "type": "Ecuacion",
+          "tema": "Balance de Energía",
+          "formula": "h_entrada = h_salida  (Q ≈ 0, W = 0, caída de presión P1 > P2)"
+        }
+      },
+      {
+        "data": {
+          "id": "kpi_eficiencia_isentropica",
+          "label": "Eficiencia Isentrópica (η)",
+          "type": "KPI",
+          "tema": "Balance de Energía",
+          "formula": "Turbina: η_t = (h_e - h_s,real)/(h_e - h_s,ideal) | Compresor/Bomba: η_c = (h_s,ideal - h_e)/(h_s,real - h_e)",
+          "interpretacion": "Métrica de la 2da Ley (siempre < 100%). Mide cuánto se acerca el equipo real al ideal sin fricción."
+        }
+      },
+      {
+        "data": {
+          "id": "h_regla_entalpia",
+          "label": "Regla de Oro: Flujo de Masa = Usar Entalpía (h)",
+          "type": "Heuristica",
+          "tema": "Balance de Energía",
+          "regla": "En volúmenes de control abiertos (turbinas, bombas, intercambiadores) usa entalpía (h) porque incluye el trabajo de flujo Pv; reserva energía interna (u) para sistemas cerrados.",
+          "limite": "Para líquidos incompresibles sin cambio de fase puede aproximarse Δh ≈ Cp·ΔT + ΔP/ρ."
         }
       },
       {
         "data": {
           "id": "op_secado",
-          "label": "Secado Industrial",
+          "label": "Secado y Evaporación (Calor Latente)",
           "type": "OperacionUnitaria",
-          "tema": "2. 1ra y 2da Ley",
-          "descripcion": "Eliminación térmica de humedad mediante transferencia simultánea de calor y masa."
+          "tema": "Operaciones Unitarias",
+          "descripcion": "Cambio de fase líquido-vapor (vaporización de agua: 2,257 kJ/kg a 1 atm) mediante transferencia simultánea de calor y masa."
         }
       },
       {
@@ -64,16 +131,64 @@
           "label": "Secador Rotatorio",
           "type": "Equipo",
           "tema": "Operaciones Unitarias",
-          "variable_critica": "Temperatura de gases de salida y tiempo de residencia",
+          "variable_critica": "Temperatura de gases de chimenea y tiempo de residencia",
           "imagen": "./recursos/equipos/secador_rotatorio.png"
         }
       },
       {
         "data": {
-          "id": "case_secador_gases",
-          "label": "Fuga Térmica en Secador",
+          "id": "eqp_turbina_vapor",
+          "label": "Turbina de Vapor",
+          "type": "Equipo",
+          "tema": "Balance de Energía",
+          "variable_critica": "Presión/temperatura de entrada (3 MPa, 400 °C) y eficiencia isentrópica η_t"
+        }
+      },
+      {
+        "data": {
+          "id": "eqp_compresor_bomba",
+          "label": "Compresor y Bomba Industrial",
+          "type": "Equipo",
+          "tema": "Balance de Energía",
+          "variable_critica": "Relación de compresión, fricción interna y consumo eléctrico (Ẇ < 0)"
+        }
+      },
+      {
+        "data": {
+          "id": "eqp_valvula_expansion",
+          "label": "Válvula de Estrangulamiento / Expansión",
+          "type": "Equipo",
+          "tema": "Balance de Energía",
+          "variable_critica": "Caída de presión (ΔP) y generación de entropía irreversible"
+        }
+      },
+      {
+        "data": {
+          "id": "eqp_chiller_datacenter",
+          "label": "Sistema de Refrigeración Industrial (Chiller)",
+          "type": "Equipo",
+          "tema": "Balance de Energía",
+          "variable_critica": "COP del ciclo de refrigeración, temperatura de condensación y potencia eléctrica"
+        }
+      },
+      {
+        "data": {
+          "id": "case_datacenter_italia",
+          "label": "Refrigeración de Data Center (Italia, 2024)",
           "type": "CasoReal",
-          "tema": "2. 1ra y 2da Ley",
+          "tema": "Balance de Energía",
+          "industria": "Servicios en la Nube / TI",
+          "problema": "Sistema de refrigeración industrial convencional ineficiente con altísimo consumo eléctrico en enfriadoras.",
+          "impacto_economico": "Pérdida de €220,000/año en electricidad desperdiciada; resuelto con ahorro de €304,000/año totales (ROI < 3 años)",
+          "fuente": "Caso de estudio Semana 2 (Servicios en la nube, Italia 2024)"
+        }
+      },
+      {
+        "data": {
+          "id": "case_secador_gases",
+          "label": "Fuga Térmica en Secador Industrial",
+          "type": "CasoReal",
+          "tema": "Balance de Energía",
           "industria": "Pesquera / Agroindustria",
           "problema": "Gases de chimenea liberados a 180 °C sin aprovechamiento térmico (eficiencia < 55%)",
           "impacto_economico": "S/ 620,000 / año en exceso de gas natural",
@@ -82,10 +197,50 @@
       },
       {
         "data": {
-          "id": "alt_biomasa",
-          "label": "Calor con Biomasa",
+          "id": "case_turbina_degradada",
+          "label": "Pérdida de Potencia en Turbina por Irreversibilidad",
+          "type": "CasoReal",
+          "tema": "Balance de Energía",
+          "industria": "Generación Térmica / Cogeneración",
+          "problema": "Expansión real desviada a la derecha en el diagrama T-s (s4 > s3) por desgaste de álabes y fricción, reduciendo η_t por debajo de 75%.",
+          "impacto_economico": "Menor potencia útil entregada por tonelada de vapor vivo producido"
+        }
+      },
+      {
+        "data": {
+          "id": "sust_eficiencia_exergetica",
+          "label": "Descarbonización y Certificados Energéticos",
+          "type": "Sostenibilidad",
+          "tema": "Sostenibilidad",
+          "descripcion": "Reducir irreversibilidades (2da Ley) disminuye la demanda de electricidad y combustibles fósiles, generando certificados blancos/energéticos y menor huella de carbono."
+        }
+      },
+      {
+        "data": {
+          "id": "rec_energia_primaria",
+          "label": "Recursos Energéticos: Electricidad y Combustibles",
+          "type": "Recurso",
+          "tema": "Sostenibilidad",
+          "descripcion": "Portadores energéticos de alta calidad (trabajo eléctrico) vs. calor residual de baja temperatura."
+        }
+      },
+      {
+        "data": {
+          "id": "alt_agua_subterranea",
+          "label": "Free-Cooling con Agua Subterránea",
           "type": "Alternativa",
-          "tema": "Transversal",
+          "tema": "Sostenibilidad",
+          "descripcion": "Aprovechar sumidero térmico natural (agua subterránea fría) para enfriamiento industrial en lugar de enfriadoras mecánicas convencionales.",
+          "gana": "Ahorra €220,000/año en electricidad + €84,000/año en certificados energéticos (ROI < 3 años)",
+          "sacrifica": "Inversión inicial de €620,000 y control hidrogeológico de temperatura de retorno"
+        }
+      },
+      {
+        "data": {
+          "id": "alt_biomasa",
+          "label": "Calor de Proceso con Biomasa",
+          "type": "Alternativa",
+          "tema": "Sostenibilidad",
           "descripcion": "Sustituir combustibles fósiles por residuos agroindustriales (cáscara, bagazo, pellet).",
           "gana": "Menor costo energético por kWh térmico y menor huella de carbono",
           "sacrifica": "Mayor control de emisiones particuladas y manejo de cenizas",
@@ -97,8 +252,8 @@
           "id": "alt_recup_calor",
           "label": "Recuperación de Calor Residual",
           "type": "Alternativa",
-          "tema": "Transversal",
-          "descripcion": "Precalentar el aire de ingreso usando los gases calientes de salida mediante un intercambiador.",
+          "tema": "Sostenibilidad",
+          "descripcion": "Precalentar el aire o agua de ingreso usando los gases calientes de salida mediante un intercambiador.",
           "gana": "Reduce consumo de combustible entre 15% y 25% (mejora eficiencia de 2da Ley)",
           "sacrifica": "Inversión inicial en intercambiador y riesgo de condensación ácida en chimenea",
           "imagen": "./recursos/alternativas/recuperacion_calor.png"
@@ -106,102 +261,48 @@
       }
     ],
     "aristas": [
-      {
-        "data": {
-          "id": "e2_1",
-          "source": "s2_tema",
-          "target": "p_energia",
-          "label": "INTRODUCE"
-        }
-      },
-      {
-        "data": {
-          "id": "e2_1b",
-          "source": "s2_tema",
-          "target": "p_segunda_ley",
-          "label": "INTRODUCE"
-        }
-      },
-      {
-        "data": {
-          "id": "e2_2",
-          "source": "p_energia",
-          "target": "eq_energia",
-          "label": "USA_ECUACION"
-        }
-      },
-      {
-        "data": {
-          "id": "e2_3",
-          "source": "eq_energia",
-          "target": "v_entalpia",
-          "label": "USA_VARIABLE"
-        }
-      },
-      {
-        "data": {
-          "id": "e2_4",
-          "source": "op_secado",
-          "target": "eqp_secador",
-          "label": "REQUIERE_EQUIPO"
-        }
-      },
-      {
-        "data": {
-          "id": "e2_5",
-          "source": "op_secado",
-          "target": "eq_energia",
-          "label": "CONSUME_ENERGIA"
-        }
-      },
-      {
-        "data": {
-          "id": "e2_6",
-          "source": "eqp_secador",
-          "target": "case_secador_gases",
-          "label": "PRESENTA_FALLA"
-        }
-      },
-      {
-        "data": {
-          "id": "e2_7",
-          "source": "case_secador_gases",
-          "target": "p_segunda_ley",
-          "label": "EVIDENCIA_PERDIDA_DE"
-        }
-      },
-      {
-        "data": {
-          "id": "e2_8",
-          "source": "case_secador_gases",
-          "target": "alt_recup_calor",
-          "label": "SE_RESUELVE_CON"
-        }
-      },
-      {
-        "data": {
-          "id": "e2_9",
-          "source": "eqp_secador",
-          "target": "alt_biomasa",
-          "label": "OPTIMIZA_CON"
-        }
-      },
-      {
-        "data": {
-          "id": "e2_10",
-          "source": "s2_tema",
-          "target": "p_estacionario",
-          "label": "RELACIONADO_CON"
-        }
-      },
-      {
-        "data": {
-          "id": "e2_11",
-          "source": "eqp_evaporador",
-          "target": "alt_recup_calor",
-          "label": "OPTIMIZA_CON"
-        }
-      }
+      { "data": { "id": "e2_1", "source": "s2_tema", "target": "p_energia", "label": "INTRODUCE" } },
+      { "data": { "id": "e2_2", "source": "s2_tema", "target": "p_segunda_ley", "label": "INTRODUCE" } },
+      { "data": { "id": "e2_3", "source": "p_energia", "target": "v_energia_potencia", "label": "DIFERENCIA" } },
+      { "data": { "id": "e2_4", "source": "p_energia", "target": "eq_energia", "label": "SE_FORMULA_COMO" } },
+      { "data": { "id": "e2_5", "source": "eq_energia", "target": "v_entalpia", "label": "USA_VARIABLE" } },
+      { "data": { "id": "e2_6", "source": "h_regla_entalpia", "target": "v_entalpia", "label": "JUSTIFICA_USO_DE" } },
+      { "data": { "id": "e2_7", "source": "v_entalpia", "target": "est_fases_termo", "label": "SE_EVALUA_EN" } },
+      { "data": { "id": "e2_8", "source": "est_fases_termo", "target": "eq_calor_sensible_latente", "label": "SEPARA_TRAMOS_DE" } },
+      { "data": { "id": "e2_9", "source": "p_segunda_ley", "target": "v_entropia", "label": "SE_CUANTIFICA_CON" } },
+      { "data": { "id": "e2_10", "source": "v_entropia", "target": "kpi_eficiencia_isentropica", "label": "DEFINE" } },
+
+      { "data": { "id": "e2_11", "source": "eq_calor_sensible_latente", "target": "op_secado", "label": "MODELA" } },
+      { "data": { "id": "e2_12", "source": "op_secado", "target": "eqp_secador", "label": "REQUIERE_EQUIPO" } },
+      { "data": { "id": "e2_13", "source": "eq_energia", "target": "eqp_turbina_vapor", "label": "CALCULA_TRABAJO_EN" } },
+      { "data": { "id": "e2_14", "source": "eq_energia", "target": "eqp_compresor_bomba", "label": "CALCULA_CONSUMO_EN" } },
+      { "data": { "id": "e2_15", "source": "eq_estrangulamiento", "target": "eqp_valvula_expansion", "label": "MODELA" } },
+      { "data": { "id": "e2_16", "source": "kpi_eficiencia_isentropica", "target": "eqp_turbina_vapor", "label": "EVALUA_RENDIMIENTO_DE" } },
+      { "data": { "id": "e2_17", "source": "kpi_eficiencia_isentropica", "target": "eqp_compresor_bomba", "label": "EVALUA_RENDIMIENTO_DE" } },
+
+      { "data": { "id": "e2_18", "source": "eqp_chiller_datacenter", "target": "case_datacenter_italia", "label": "PRESENTA_INEFICIENCIA" } },
+      { "data": { "id": "e2_19", "source": "case_datacenter_italia", "target": "p_segunda_ley", "label": "EVIDENCIA_DEGRADACION" } },
+      { "data": { "id": "e2_20", "source": "case_datacenter_italia", "target": "alt_agua_subterranea", "label": "SE_RESUELVE_CON" } },
+      { "data": { "id": "e2_21", "source": "case_datacenter_italia", "target": "sust_eficiencia_exergetica", "label": "GENERA_IMPACTO_EN" } },
+
+      { "data": { "id": "e2_22", "source": "eqp_secador", "target": "case_secador_gases", "label": "PRESENTA_FALLA" } },
+      { "data": { "id": "e2_23", "source": "case_secador_gases", "target": "p_segunda_ley", "label": "EVIDENCIA_PERDIDA_DE" } },
+      { "data": { "id": "e2_24", "source": "case_secador_gases", "target": "alt_recup_calor", "label": "SE_RESUELVE_CON" } },
+      { "data": { "id": "e2_25", "source": "eqp_secador", "target": "alt_biomasa", "label": "OPTIMIZA_CON" } },
+
+      { "data": { "id": "e2_26", "source": "eqp_turbina_vapor", "target": "case_turbina_degradada", "label": "PRESENTA_FALLA" } },
+      { "data": { "id": "e2_27", "source": "case_turbina_degradada", "target": "kpi_eficiencia_isentropica", "label": "REDUCE" } },
+      { "data": { "id": "e2_28", "source": "case_turbina_degradada", "target": "v_entropia", "label": "AUMENTA_S_GEN_EN" } },
+
+      { "data": { "id": "e2_29", "source": "sust_eficiencia_exergetica", "target": "alt_agua_subterranea", "label": "SE_LOGRA_CON" } },
+      { "data": { "id": "e2_30", "source": "sust_eficiencia_exergetica", "target": "alt_recup_calor", "label": "SE_LOGRA_CON" } },
+      { "data": { "id": "e2_31", "source": "sust_eficiencia_exergetica", "target": "alt_biomasa", "label": "SE_LOGRA_CON" } },
+      { "data": { "id": "e2_32", "source": "rec_energia_primaria", "target": "alt_agua_subterranea", "label": "SE_AHORRA_CON" } },
+      { "data": { "id": "e2_33", "source": "rec_energia_primaria", "target": "alt_biomasa", "label": "SE_SUSTITUYE_CON" } },
+
+      { "data": { "id": "e2_34", "source": "s2_tema", "target": "p_conservacion_energia", "label": "PROFUNDIZA" } },
+      { "data": { "id": "e2_35", "source": "eqp_intercambiador", "target": "alt_recup_calor", "label": "IMPLEMENTA" } },
+      { "data": { "id": "e2_36", "source": "eqp_evaporador", "target": "alt_recup_calor", "label": "OPTIMIZA_CON" } }
     ]
   }
 }
